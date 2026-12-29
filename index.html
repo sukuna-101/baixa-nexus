@@ -1,0 +1,4981 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark-romance" data-atmosphere="balanced">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NEXUS MEDIA — Sua mídia. Seu espaço. Sua experiência.</title>
+  <meta name="description" content="Músicas, vídeos, fotos e documentos em um só lugar, direto no seu aparelho. Equalizador de 10 bandas, letras sincronizadas, biblioteca inteligente, backup em ZIP e temas. Sem conta obrigatória e sem anúncios." />
+  <meta property="og:title" content="NEXUS MEDIA — Your Media. Your Space. Your Experience." />
+  <meta property="og:description" content="Central multimídia pessoal e local-first para Windows, Android, Linux, iOS e navegador. Offline, sem anúncios e sem conta obrigatória." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nexus-media.johan-liebert-tech.workers.dev/" />
+  <meta property="og:image" content="https://nexus-media.johan-liebert-tech.workers.dev/assets/bg-poster.jpg" />
+  <meta property="og:image:alt" content="NEXUS MEDIA — Central multimídia pessoal e local-first" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NEXUS MEDIA — Sua mídia. Seu espaço. Sua experiência." />
+  <meta name="twitter:description" content="Músicas, vídeos, fotos e documentos em um só lugar, direto no seu aparelho." />
+  <meta name="twitter:image" content="https://nexus-media.johan-liebert-tech.workers.dev/assets/bg-poster.jpg" />
+  <meta name="theme-color" content="#0A090B" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A090B'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23FF2E4C' stroke-opacity='.6' stroke-width='2'/%3E%3Cpath d='M19 46V18h6l14 19V18h6v28h-6L25 27v19z' fill='%23F5EFF1'/%3E%3Ccircle cx='49' cy='15' r='4' fill='%23FF2E4C'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NEXUS MEDIA",
+    "softwareVersion": "2.0.0",
+    "operatingSystem": "Windows, Android, Linux, iOS, Web",
+    "applicationCategory": "MultimediaApplication",
+    "description": "Central multimídia pessoal e local-first: player de áudio e vídeo, equalizador de 10 bandas, galeria, leitor de documentos, conversor, transferência pela rede local, letras sincronizadas, biblioteca inteligente, backup em ZIP e vários temas.",
+    "url": "https://nexus-media.johan-liebert-tech.workers.dev/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "BRL"
+    }
+  }
+  </script>
+
+  <style>
+    /* ======================================================================
+       TOKENS & TEMAS (Dark Romance padrão · Johan Liebert · BLUE — OCEANO)
+       ====================================================================== */
+    :root {
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Dark Romance — carmesim reservado para botões de ação */
+      --bg-base: #0A090B;
+      --surface: rgba(18, 13, 16, 0.78);
+      --surface-solid: #120D10;
+      --surface-elevated: rgba(26, 18, 22, 0.90);
+      --surface-subtle: rgba(246, 239, 241, 0.045);
+
+      --text-primary: #F5EFF1;
+      --text-secondary: #CBBCC2;
+      --text-muted: #9A8990;
+
+      --accent: #FF2E4C;
+      --accent-hover: #FF4762;
+      --accent-soft: rgba(255, 46, 76, 0.14);
+      --accent-glow: rgba(255, 46, 76, 0.24);
+      --accent-on: #FFFFFF;
+
+      --border: rgba(245, 239, 241, 0.11);
+      --border-strong: rgba(255, 46, 76, 0.36);
+
+      --scrim-left: rgba(10, 9, 11, 0.92);
+      --scrim-mid: rgba(10, 9, 11, 0.56);
+      --scrim-right: rgba(10, 9, 11, 0.78);
+      --scrim-tint: rgba(112, 16, 34, 0.16);
+      --video-filter: saturate(1.04) contrast(1.04) brightness(0.86);
+      --nav-bg: rgba(10, 9, 11, 0.78);
+
+      /* Paleta dos mockups (reage junto ao tema!) */
+      --ui-bg: #0D0A0C;
+      --ui-panel: #151013;
+      --ui-card: #1D1519;
+      --ui-accent: #FF2E4C;
+      --ui-text: #F5EFF1;
+      --ui-muted: #A49299;
+      --ui-line: rgba(245, 239, 241, 0.10);
+
+      --scroll-dim: 0;
+      --atm-base: 0.28;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --container: 1200px;
+      --nav-h: 66px;
+    }
+
+    [data-theme="johan-liebert"] {
+      --bg-base: #15120D;
+      --surface: rgba(27, 23, 17, 0.84);
+      --surface-solid: #1B1711;
+      --surface-elevated: rgba(36, 30, 22, 0.92);
+      --surface-subtle: rgba(244, 239, 228, 0.055);
+
+      --text-primary: #F4EFE4;
+      --text-secondary: #CBC1AC;
+      --text-muted: #9D927B;
+
+      --accent: #C7AD7C;
+      --accent-hover: #D8C296;
+      --accent-soft: rgba(199, 173, 124, 0.15);
+      --accent-glow: rgba(199, 173, 124, 0.24);
+      --accent-on: #15120D;
+
+      --border: rgba(244, 239, 228, 0.12);
+      --border-strong: rgba(216, 194, 150, 0.42);
+
+      --scrim-left: rgba(21, 18, 13, 0.94);
+      --scrim-mid: rgba(21, 18, 13, 0.60);
+      --scrim-right: rgba(21, 18, 13, 0.80);
+      --scrim-tint: rgba(155, 130, 82, 0.16);
+      --video-filter: sepia(0.55) hue-rotate(-14deg) saturate(0.72) brightness(0.68) contrast(1.05);
+      --nav-bg: rgba(21, 18, 13, 0.82);
+
+      --ui-bg: #EAE5DA;
+      --ui-panel: #F6F3EC;
+      --ui-card: #FCFBF7;
+      --ui-accent: #8F784E;
+      --ui-text: #171614;
+      --ui-muted: #625C52;
+      --ui-line: rgba(23, 22, 20, 0.11);
+    }
+
+    [data-theme="blue-oceano"] {
+      --bg-base: #060917;
+      --surface: rgba(10, 16, 36, 0.82);
+      --surface-solid: #0A1024;
+      --surface-elevated: rgba(15, 24, 52, 0.92);
+      --surface-subtle: rgba(168, 196, 229, 0.06);
+
+      --text-primary: #EDF5FF;
+      --text-secondary: #B1C8E6;
+      --text-muted: #7F98BC;
+
+      --accent: #1890FF;
+      --accent-hover: #40A9FF;
+      --accent-soft: rgba(40, 169, 255, 0.14);
+      --accent-glow: rgba(40, 169, 255, 0.28);
+      --accent-on: #041022;
+
+      --border: rgba(237, 245, 255, 0.12);
+      --border-strong: rgba(40, 169, 255, 0.42);
+
+      --scrim-left: rgba(6, 9, 23, 0.94);
+      --scrim-mid: rgba(6, 9, 23, 0.58);
+      --scrim-right: rgba(6, 9, 23, 0.80);
+      --scrim-tint: rgba(12, 82, 174, 0.22);
+      --video-filter: hue-rotate(205deg) saturate(1.16) brightness(0.74) contrast(1.06);
+      --nav-bg: rgba(6, 9, 23, 0.82);
+
+      --ui-bg: #060917;
+      --ui-panel: #0B1226;
+      --ui-card: #121C3A;
+      --ui-accent: #28A9FF;
+      --ui-text: #EDF5FF;
+      --ui-muted: #8FAED4;
+      --ui-line: rgba(237, 245, 255, 0.11);
+    }
+
+    [data-atmosphere="cinema"] { --atm-base: 0.08; }
+    [data-atmosphere="balanced"] { --atm-base: 0.28; }
+    [data-atmosphere="focus"] { --atm-base: 0.62; }
+
+    /* ======================================================================
+       RESET & BASE
+       ====================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: var(--bg-base);
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.62;
+      letter-spacing: 0.008em;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+
+    /* Hairline scroll progress indicator (compositor-only) */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 250;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-hover));
+      transform-origin: left center;
+      transform: scaleX(var(--scroll-progress, 0));
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    /* Ultra-subtle analog film grain to unify video, glass & artwork */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    img, svg { max-width: 100%; }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding-inline: 32px; }
+    }
+
+    @media (min-width: 1120px) {
+      .container { padding-inline: 40px; }
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -80px;
+      left: 16px;
+      z-index: 400;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: var(--accent-on);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: top 0.16s var(--ease);
+    }
+    .skip-link:focus { top: 14px; }
+
+    /* ======================================================================
+       VÍDEO DE FUNDO LEVE (1080p 2MB) + CAPA WEBP
+       ====================================================================== */
+    .video-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: var(--bg-base);
+      pointer-events: none;
+    }
+
+    .video-stage video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% 18%;
+      transform: scale(1.07);
+      filter: var(--video-filter);
+      transition: filter 0.5s var(--ease);
+    }
+
+    .video-scrim-editorial {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, var(--scrim-left) 0%, rgba(10, 9, 11, 0.72) 40%, var(--scrim-mid) 68%, var(--scrim-right) 100%),
+        linear-gradient(180deg, rgba(10, 9, 11, 0.68) 0%, rgba(10, 9, 11, 0.14) 26%, rgba(10, 9, 11, 0.34) 74%, var(--bg-base) 100%);
+    }
+
+    .video-scrim-tint {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 62% 62% at 62% 38%, var(--scrim-tint), transparent 72%);
+      mix-blend-mode: screen;
+      opacity: 0.88;
+    }
+
+    .video-scrim-scroll {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-base);
+      opacity: calc(var(--atm-base) + var(--scroll-dim) * 0.56);
+      transition: opacity 0.3s linear, background 0.5s var(--ease);
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* ======================================================================
+       HEADER — 3 ZONAS LIMPAS, UMA LINHA
+       ====================================================================== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
+      border-bottom: 1px solid var(--border);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.02);
+      transition: background 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .topbar.scrolled {
+      border-bottom-color: rgba(245, 239, 241, 0.14);
+      box-shadow: 0 12px 36px -22px rgba(0, 0, 0, 0.9);
+    }
+
+    .topbar-inner {
+      height: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .topbar-inner { padding-inline: 32px; }
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: var(--text-primary);
+    }
+
+    .brand em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+    }
+
+    @media (min-width: 960px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.16s var(--ease);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text-primary); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { transform: scaleX(1); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-dl-btn { display: none; }
+    @media (min-width: 540px) {
+      .nav-dl-btn { display: inline-flex; }
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+    .menu-btn:hover { border-color: var(--border-strong); }
+    @media (min-width: 960px) {
+      .menu-btn { display: none; }
+    }
+
+    /* Drawer Mobile */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      background: rgba(0, 0, 0, 0.72);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease);
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 200;
+      width: min(320px, 86vw);
+      background: var(--surface-solid);
+      border-left: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transform: translateX(100%);
+      transition: transform 0.26s var(--ease);
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-link {
+      padding: 13px 4px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .drawer-link:hover { color: var(--text-primary); }
+
+    /* ======================================================================
+       BOTÕES (carmesim reservado para ações)
+       ====================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.16s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-on);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 28px -10px var(--accent-glow);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1.5px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 18px 36px -10px var(--accent-glow);
+    }
+
+    .btn-outline {
+      background: rgba(12, 9, 11, 0.50);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .btn-outline:hover {
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+    }
+
+    .btn-sm { min-height: 38px; padding: 8px 15px; font-size: 0.83rem; }
+    .btn-lg { min-height: 52px; padding: 13px 26px; font-size: 0.96rem; }
+
+    /* ======================================================================
+       1. TOPO (HERO) — PADDING-BLOCK CORRIGIDO + MOLDURAS DESKTOP/CELULAR
+       ====================================================================== */
+    .hero {
+      min-height: 100svh;
+      padding-top: calc(var(--nav-h) + 28px);
+      padding-bottom: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-grid {
+      flex: 1;
+      padding-block: 28px 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (min-width: 1020px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: 52px;
+      }
+    }
+
+    .hero-copy {
+      min-width: 0;
+      max-width: 560px;
+    }
+
+    .hero-slogan {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.2vw, 4.55rem);
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.55);
+    }
+    .hero h1 .h1-italic {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--text-primary);
+      opacity: 0.94;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.35vw, 1.125rem);
+      color: var(--text-secondary);
+      max-width: 48ch;
+      margin-bottom: 30px;
+      line-height: 1.65;
+    }
+
+    .hero-cta-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .primary-cta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .hero-cta-sub {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding-left: 2px;
+    }
+
+    @media (max-width: 520px) {
+      .hero-cta-wrap {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .primary-cta-col .btn,
+      .hero-cta-wrap > .btn {
+        width: 100%;
+      }
+      .hero-cta-sub { text-align: center; }
+    }
+
+    /* Moldura dupla (computador + celular) representando o app real */
+    .hero-stage {
+      position: relative;
+      min-width: 0;
+      padding-bottom: 24px;
+      padding-right: 16px;
+    }
+
+    .hero-stage::before {
+      content: '';
+      position: absolute;
+      inset: -12% -6% -8% -8%;
+      background: radial-gradient(ellipse 68% 60% at 58% 48%, var(--accent-glow), transparent 68%);
+      filter: blur(44px);
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.5s var(--ease);
+    }
+
+    @media (min-width: 640px) {
+      .hero-stage {
+        padding-right: 54px;
+        padding-bottom: 34px;
+      }
+    }
+
+    .device-desktop {
+      position: relative;
+      z-index: 1;
+      border-radius: 18px;
+      background: var(--ui-bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 34px 86px -26px rgba(0, 0, 0, 0.92),
+        0 0 70px -30px var(--accent-glow);
+      overflow: hidden;
+      transition: background 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
+    }
+    [data-theme="johan-liebert"] .device-desktop {
+      border-color: rgba(199, 173, 124, 0.34);
+    }
+
+    .device-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--ui-panel);
+      border-bottom: 1px solid var(--ui-line);
+      font-size: 0.72rem;
+      color: var(--ui-muted);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .window-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      display: block;
+    }
+    [data-theme="johan-liebert"] .window-dots i {
+      background: rgba(23, 22, 20, 0.18);
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      min-height: 290px;
+    }
+
+    @media (max-width: 520px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        min-height: 250px;
+      }
+      .app-sidebar { display: none; }
+    }
+
+    .app-sidebar {
+      padding: 14px 10px;
+      background: var(--ui-panel);
+      border-right: 1px solid var(--ui-line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .app-side-brand {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--ui-text);
+      padding: 2px 6px 10px;
+    }
+
+    .app-nav-item {
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      color: var(--ui-muted);
+      white-space: nowrap;
+    }
+    .app-nav-item.active {
+      background: var(--accent-soft);
+      color: var(--ui-text);
+      font-weight: 600;
+    }
+
+    .app-main {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .app-hero-banner {
+      position: relative;
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: linear-gradient(125deg, var(--ui-card), var(--ui-panel));
+      border: 1px solid var(--ui-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow: hidden;
+    }
+    .app-banner-wash {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.24;
+      filter: blur(8px) saturate(1.15);
+      transform: scale(1.12);
+      pointer-events: none;
+    }
+    [data-theme="johan-liebert"] .app-banner-wash {
+      opacity: 0.34;
+      filter: blur(6px) saturate(0.95);
+    }
+    .app-hero-banner > *:not(.app-banner-wash) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .app-banner-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--ui-text);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .app-banner-sub {
+      font-size: 0.7rem;
+      color: var(--ui-muted);
+      margin-top: 3px;
+    }
+
+    .mini-play {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--ui-accent);
+      color: var(--accent-on);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .app-tile {
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--ui-card);
+      border: 1px solid var(--ui-line);
+      min-width: 0;
+    }
+
+    .app-cover {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 7px;
+      margin-bottom: 8px;
+      background: linear-gradient(145deg, var(--ui-accent), var(--bg-base));
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .app-cover img,
+    .phone-cover img,
+    .shot-art-img,
+    .spotlight-art-bg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease), opacity 0.35s var(--ease);
+    }
+    .app-tile:hover .app-cover img,
+    .shot-card:hover .shot-art-img {
+      transform: scale(1.06);
+    }
+    .app-cover.alt-1 {
+      background: linear-gradient(145deg, #3A1624, #140D11);
+    }
+    .app-cover.alt-2 {
+      background: linear-gradient(145deg, #564B38, #1A1713);
+    }
+    [data-theme="blue-oceano"] .app-cover.alt-1 {
+      background: linear-gradient(145deg, #0D4B9E, #060917);
+    }
+    [data-theme="blue-oceano"] .app-cover.alt-2 {
+      background: linear-gradient(145deg, #3B2878, #0A0E24);
+    }
+    [data-theme="johan-liebert"] .app-cover.alt-1 {
+      background: linear-gradient(145deg, #BFA980, #7D6A49);
+    }
+    [data-theme="johan-liebert"] .app-cover.alt-2 {
+      background: linear-gradient(145deg, #6E6557, #353027);
+    }
+
+    .app-tile-t {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--ui-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .app-tile-s {
+      font-size: 0.63rem;
+      color: var(--ui-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-player-bar {
+      margin-top: auto;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--ui-panel);
+      border: 1px solid var(--ui-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-progress {
+      flex: 1;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--ui-line);
+      overflow: hidden;
+    }
+    .app-progress span {
+      display: block;
+      height: 100%;
+      width: 62%;
+      background: var(--ui-accent);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    /* Moldura de celular sobreposta (visível no mobile e desktop!) */
+    .device-phone {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      z-index: 2;
+      width: 118px;
+      border-radius: 18px;
+      padding: 5px;
+      background: linear-gradient(160deg, #1b1719, #050405);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 26px 56px -14px rgba(0, 0, 0, 0.94);
+    }
+
+    @media (min-width: 640px) {
+      .device-phone {
+        width: 182px;
+        border-radius: 24px;
+        padding: 8px;
+      }
+    }
+
+    .phone-screen {
+      border-radius: 13px;
+      background: var(--ui-bg);
+      padding: 8px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border: 1px solid var(--ui-line);
+      transition: background 0.45s var(--ease);
+    }
+    @media (min-width: 640px) {
+      .phone-screen {
+        border-radius: 16px;
+        padding: 12px 11px 13px;
+        gap: 10px;
+      }
+    }
+
+    .phone-notch {
+      width: 32px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0 auto 1px;
+    }
+    @media (min-width: 640px) {
+      .phone-notch { width: 46px; height: 4px; margin: 0 auto 2px; }
+    }
+    [data-theme="johan-liebert"] .phone-notch {
+      background: rgba(23, 22, 20, 0.22);
+    }
+
+    .phone-cover {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: linear-gradient(155deg, var(--ui-accent), #1B0910 78%);
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.8);
+    }
+    @media (min-width: 640px) {
+      .phone-cover { border-radius: 11px; }
+    }
+    [data-theme="blue-oceano"] .phone-cover {
+      background: linear-gradient(155deg, var(--ui-accent), #0B1226 78%);
+    }
+    [data-theme="johan-liebert"] .phone-cover {
+      background: linear-gradient(155deg, #A89570, #3A3226 78%);
+    }
+
+    .phone-title {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ui-text);
+      line-height: 1.12;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 640px) {
+      .phone-title { font-size: 1rem; white-space: normal; }
+    }
+    .phone-sub {
+      font-size: 0.56rem;
+      color: var(--ui-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 640px) {
+      .phone-sub { font-size: 0.65rem; white-space: normal; }
+    }
+
+    .phone-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+    @media (min-width: 640px) {
+      .phone-bars { gap: 3.5px; height: 22px; }
+    }
+    .phone-bars i {
+      flex: 1;
+      height: 100%;
+      border-radius: 2px;
+      background: var(--ui-accent);
+      opacity: 0.88;
+      display: block;
+      transform-origin: bottom center;
+      animation: barPulse 1.8s ease-in-out infinite;
+    }
+    .phone-bars i:nth-child(1) { animation-duration: 1.5s; animation-delay: -0.2s; }
+    .phone-bars i:nth-child(2) { animation-duration: 1.9s; animation-delay: -0.9s; }
+    .phone-bars i:nth-child(3) { animation-duration: 1.4s; animation-delay: -0.4s; }
+    .phone-bars i:nth-child(4) { animation-duration: 2.1s; animation-delay: -1.1s; }
+    .phone-bars i:nth-child(5) { animation-duration: 1.6s; animation-delay: -0.6s; }
+    .phone-bars i:nth-child(6) { animation-duration: 2.0s; animation-delay: -1.4s; }
+    .phone-bars i:nth-child(7) { animation-duration: 1.55s; animation-delay: -0.3s; }
+    .phone-bars i:nth-child(8) { animation-duration: 1.85s; animation-delay: -0.8s; }
+
+    @keyframes barPulse {
+      0%, 100% { transform: scaleY(0.28); }
+      45% { transform: scaleY(0.95); }
+      72% { transform: scaleY(0.52); }
+    }
+
+    /* Barra de controle discreta do vídeo no fim do Hero */
+    .hero-rail {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .video-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(10, 9, 11, 0.56);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
+    .ctrl-btn svg { width: 14px; height: 14px; }
+
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(10, 9, 11, 0.56);
+    }
+
+    .seg-btn {
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .seg-btn:hover { color: var(--text-primary); }
+    .seg-btn.active {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+
+    /* ======================================================================
+       2. FAIXA DE CONFIANÇA
+       ====================================================================== */
+    .trust-strip {
+      border-block: 1px solid var(--border);
+      background: rgba(10, 9, 11, 0.62);
+      backdrop-filter: blur(12px);
+      padding: 26px 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .trust-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px;
+      }
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .trust-item strong {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .trust-item span {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    /* ======================================================================
+       ESTRUTURA GERAL DE SEÇÕES
+       ====================================================================== */
+    section.band {
+      padding: 88px 0;
+    }
+    @media (max-width: 767px) {
+      section.band { padding: 64px 0; }
+    }
+    .band-divider {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .section-head-copy { max-width: 620px; }
+
+    .section-kicker {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ======================================================================
+       3. GALERIA "VEJA POR DENTRO" (SWIPE + LIGHTBOX)
+       ====================================================================== */
+    .gallery-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: border-color 0.16s var(--ease), color 0.16s var(--ease);
+    }
+    .icon-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .icon-btn svg { width: 18px; height: 18px; }
+
+    .gallery-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Cursor spotlight sheen on interactive glass cards */
+    .spotlight-surface {
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .spotlight-surface::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.065), transparent 58%);
+      transition: opacity 0.35s var(--ease);
+      z-index: 0;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .spotlight-surface:hover::before { opacity: 1; }
+    }
+    .spotlight-surface > * { position: relative; z-index: 1; }
+
+    .shot-card {
+      flex: 0 0 min(86%, 368px);
+      scroll-snap-align: start;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+      transition: border-color 0.22s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .shot-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 22px 46px -24px rgba(0, 0, 0, 0.85);
+    }
+
+    .shot-frame {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-line);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .shot-frame-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+      filter: blur(2px) saturate(1.1);
+      pointer-events: none;
+    }
+    .shot-frame-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 9, 11, 0.45), rgba(10, 9, 11, 0.86));
+      pointer-events: none;
+    }
+    [data-theme="johan-liebert"] .shot-frame-scrim {
+      background: linear-gradient(180deg, rgba(234, 229, 218, 0.56), rgba(234, 229, 218, 0.9));
+    }
+    .shot-frame > *:not(.shot-frame-bg):not(.shot-frame-scrim) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .ui-row-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .ui-row-lead {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .ui-row-lead span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shot-caption h3 {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+    .shot-caption p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .shot-expand {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    /* Mini composições de UI dentro das capturas */
+    .ui-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: var(--ui-card);
+      border: 1px solid var(--ui-line);
+      font-size: 0.68rem;
+      color: var(--ui-text);
+    }
+    .ui-row span:last-child { color: var(--ui-muted); font-family: var(--font-mono); }
+
+    .ui-bars-eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 76px;
+      padding: 8px 6px;
+    }
+    .ui-bars-eq i {
+      flex: 1;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(to top, rgba(255, 46, 76, 0.25), var(--ui-accent));
+      display: block;
+    }
+    [data-theme="blue-oceano"] .ui-bars-eq i {
+      background: linear-gradient(to top, rgba(40, 169, 255, 0.2), var(--ui-accent));
+    }
+    [data-theme="johan-liebert"] .ui-bars-eq i {
+      background: linear-gradient(to top, rgba(168, 149, 112, 0.25), var(--ui-accent));
+    }
+
+    .ui-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      flex: 1;
+      margin-top: 8px;
+    }
+    .ui-gallery-grid div {
+      border-radius: 7px;
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--ui-card), var(--ui-panel));
+      border: 1px solid var(--ui-line);
+    }
+    .ui-gallery-grid div img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ui-theme-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      flex: 1;
+      padding: 10px 0;
+    }
+    .ui-theme-tile {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--ui-line);
+      display: flex;
+      align-items: flex-end;
+      padding: 6px;
+    }
+    .ui-theme-tile img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ui-theme-tile span {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      color: #F5EFF1;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      line-height: 1.1;
+    }
+
+    .ui-lyrics {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: auto 0;
+      text-align: center;
+    }
+    .ui-lyrics span {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      color: var(--ui-muted);
+    }
+    .ui-lyrics span.current {
+      font-size: 1.18rem;
+      color: var(--ui-text);
+      font-style: italic;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 350;
+      background: rgba(5, 4, 6, 0.92);
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease);
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+
+    .lightbox-box {
+      width: min(820px, 100%);
+      border-radius: var(--radius-lg);
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lightbox-head h3 { font-size: 1.5rem; }
+
+    .lightbox-stage {
+      position: relative;
+      min-height: 290px;
+      border-radius: 14px;
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-line);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .lightbox-stage > *:not(.shot-frame-bg):not(.shot-frame-scrim) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .lightbox-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ======================================================================
+       4. TRÊS DESTAQUES GRANDES (IMAGEM ↔ TEXTO ALTERNADOS)
+       ====================================================================== */
+    .spotlights {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    .spotlight-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 880px) {
+      .spotlight-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 56px;
+      }
+      .spotlight-row.reverse .spotlight-media { order: 2; }
+      .spotlight-row.reverse .spotlight-copy { order: 1; }
+    }
+
+    .spotlight-copy h3 {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+    .spotlight-copy p {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+      margin-bottom: 16px;
+    }
+    .spotlight-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .spotlight-media {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 26px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 28px 60px -30px rgba(0, 0, 0, 0.85);
+    }
+    .spotlight-art-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .spotlight-art-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      filter: saturate(1.06);
+      transform: scale(1.03);
+      transition: transform 0.8s var(--ease);
+    }
+    .spotlight-media:hover .spotlight-art-wrap img {
+      transform: scale(1.07);
+    }
+    .spotlight-art-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 9, 11, 0.54) 0%, rgba(10, 9, 11, 0.88) 100%);
+    }
+    .spotlight-media > *:not(.spotlight-art-wrap) {
+      position: relative;
+      z-index: 1;
+    }
+    .spotlight-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 4px;
+    }
+    .spotlight-cover {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.9);
+      flex-shrink: 0;
+    }
+    .spotlight-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .spotlight-meta strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      color: var(--text-primary);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    .spotlight-meta span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* ======================================================================
+       5. DEMONSTRAÇÃO DO EQUALIZADOR
+       ====================================================================== */
+    .eq-box {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .eq-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .eq-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      white-space: nowrap;
+    }
+    .preset-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
+    .preset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-on);
+    }
+
+    .eq-canvas-wrap {
+      padding: 22px 14px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .eq-stage {
+      position: relative;
+      height: 92px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    #eqLiveCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: 0.88;
+      pointer-events: none;
+    }
+    .eq-curve {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .eq-sliders {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .eq-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .eq-db, .eq-hz {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    @media (max-width: 520px) {
+      .eq-db, .eq-hz { font-size: 0.56rem; }
+    }
+
+    .eq-range-wrap {
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .eq-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 102px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      transform: rotate(-90deg);
+      cursor: pointer;
+    }
+    .eq-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg-base);
+    }
+    .eq-range::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg-base);
+    }
+
+    /* ======================================================================
+       6. TEMAS (MUDA O SITE + A CAPTURA AO LADO)
+       ====================================================================== */
+    .themes-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (min-width: 900px) {
+      .themes-layout {
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: 32px;
+      }
+    }
+
+    .theme-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .theme-card {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
+    }
+    .theme-card:hover { border-color: var(--border-strong); }
+    .theme-card.active {
+      border-color: var(--accent);
+      background: var(--surface-elevated);
+    }
+
+    .swatch-mini {
+      width: 58px;
+      height: 44px;
+      border-radius: 8px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 0.7fr;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .theme-info { flex: 1; min-width: 0; }
+    .theme-info h3 { font-size: 1.35rem; color: var(--text-primary); }
+    .theme-info p { font-size: 0.84rem; color: var(--text-secondary); }
+
+    .theme-state {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .theme-card.active .theme-state { color: var(--accent); }
+
+    .theme-preview-box {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--ui-bg);
+      border: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 68px -28px rgba(0, 0, 0, 0.88);
+      transition: background 0.45s var(--ease), border-color 0.45s var(--ease);
+    }
+    .theme-preview-feature {
+      position: relative;
+      aspect-ratio: 16 / 7;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--ui-line);
+    }
+    .theme-preview-feature img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.35s var(--ease), transform 0.65s var(--ease);
+    }
+    .theme-preview-box:hover .theme-preview-feature img {
+      transform: scale(1.03);
+    }
+    .theme-preview-feature::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 20%, rgba(0, 0, 0, 0.62) 100%);
+      pointer-events: none;
+    }
+    .theme-preview-caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .theme-preview-caption .app-banner-title {
+      color: #F5EFF1;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+      font-size: clamp(1.1rem, 2vw, 1.42rem);
+    }
+    .theme-preview-caption .app-banner-sub {
+      color: rgba(245, 239, 241, 0.82);
+    }
+
+    .theme-note {
+      margin-top: 22px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ======================================================================
+       7. DOWNLOADS (PRESERVA RELEASE_CONFIG V2.0.0)
+       ====================================================================== */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (min-width: 680px) {
+      .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1080px) {
+      .dl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .dl-card {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      min-width: 0;
+      transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .dl-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .dl-card.recommended {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--accent-soft), var(--surface) 44%);
+    }
+    @media (min-width: 680px) {
+      .dl-card.wide { grid-column: span 2; }
+    }
+
+    .dl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .dl-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+    .dl-icon svg { width: 21px; height: 21px; }
+
+    .dl-rec {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .dl-card h3 { font-size: 1.65rem; margin-bottom: 4px; }
+    .dl-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .dl-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+    .dl-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .dl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .dl-actions .btn { flex: 1 1 140px; }
+
+    /* Verificação SHA-256 recolhida */
+    .verify-box {
+      margin-top: 24px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .verify-head {
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .verify-head strong { font-size: 0.94rem; color: var(--text-primary); }
+    .verify-head span { display: block; font-size: 0.82rem; color: var(--text-muted); }
+
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s var(--ease);
+    }
+    .accordion-panel.open { grid-template-rows: 1fr; }
+    .accordion-inner { overflow: hidden; }
+
+    .hash-wrap {
+      padding: 0 22px 20px;
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .hash-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .hash-table th {
+      text-align: left;
+      padding: 12px 12px 10px 0;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .hash-table td {
+      padding: 11px 12px 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+    .hash-table tr:last-child td { border-bottom: none; }
+
+    .copy-btn {
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+
+    /* ======================================================================
+       8. COMO INSTALAR
+       ====================================================================== */
+    .guide-shell {
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .guide-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.22);
+    }
+    .guide-tab {
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .guide-tab:hover { color: var(--text-primary); }
+    .guide-tab.active {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+    .guide-body {
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (min-width: 820px) {
+      .guide-body { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .guide-step .num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .guide-step h3 {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .guide-step p { font-size: 0.89rem; color: var(--text-secondary); line-height: 1.58; }
+
+    .guide-cmd {
+      margin: 0 26px 26px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .guide-cmd code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    /* ======================================================================
+       9. NOVIDADES + 10. SOBRE O PROJETO
+       ====================================================================== */
+    .split-cards {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    @media (min-width: 860px) {
+      .split-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .editorial-box {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .editorial-box h3 { font-size: 1.85rem; }
+    .editorial-box p { font-size: 0.93rem; color: var(--text-secondary); line-height: 1.65; }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .clean-list strong { color: var(--text-primary); font-weight: 600; }
+
+    .size-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+    .size-row span:last-child {
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* ======================================================================
+       11. FAQ (8 PERGUNTAS)
+       ====================================================================== */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 820px;
+    }
+    .faq-item {
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .faq-item.open, .faq-item:hover { border-color: var(--border-strong); }
+
+    .faq-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .faq-plus {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--accent);
+      transition: transform 0.2s var(--ease);
+    }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
+
+    .faq-answer {
+      padding: 0 22px 18px;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ======================================================================
+       12. CHAMADA FINAL + FOOTER + BARRA FIXA MOBILE
+       ====================================================================== */
+    .closing {
+      position: relative;
+      padding: 108px 0 98px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .closing::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(760px, 95vw);
+      height: 360px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, var(--accent-glow), transparent 68%);
+      filter: blur(56px);
+      opacity: 0.34;
+      pointer-events: none;
+      transition: background 0.5s var(--ease);
+    }
+    .closing-inner { position: relative; z-index: 1; max-width: 660px; margin-inline: auto; }
+    .closing h2 {
+      font-size: clamp(2.25rem, 4.6vw, 3.65rem);
+      margin-bottom: 16px;
+      line-height: 1.06;
+    }
+    .closing p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      margin-bottom: 30px;
+    }
+
+    /* Smooth one-shot scroll reveal (activated only via JS & when motion allowed) */
+    .reveal-ready {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
+    }
+    .reveal-ready.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .closing-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(8, 7, 9, 0.84);
+      padding: 36px 0;
+    }
+    @media (max-width: 767px) {
+      footer { padding-bottom: 98px; }
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-tagline {
+      display: block;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    /* Barra fixa inferior no celular (só após o topo sair da tela) */
+    .mobile-sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 95;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(10, 9, 11, 0.92);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transform: translateY(110%);
+      transition: transform 0.26s var(--ease);
+    }
+    .mobile-sticky-cta.visible { transform: translateY(0); }
+    @media (min-width: 768px) {
+      .mobile-sticky-cta { display: none; }
+    }
+    .mobile-sticky-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .mobile-sticky-info strong {
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mobile-sticky-info span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      z-index: 360;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ======================================================================
+       10b. NEXUS COMMUNITY & APOIE O NEXUS MEDIA (PRETO + ROXO NEON / VIOLETA)
+       ====================================================================== */
+    .community-band {
+      --nx-void: #06040A;
+      --nx-surface: rgba(13, 9, 22, 0.86);
+      --nx-surface-elev: rgba(21, 14, 36, 0.94);
+      --nx-purple: #A855F7;
+      --nx-purple-bright: #C084FC;
+      --nx-violet: #7C3AED;
+      --nx-violet-deep: #3B0764;
+      --nx-border: rgba(168, 85, 247, 0.28);
+      --nx-border-strong: rgba(192, 132, 252, 0.56);
+      --nx-glow: rgba(139, 92, 246, 0.34);
+      --nx-text: #F7F2FF;
+      --nx-muted: #C6B6DF;
+      --nx-dim: #9C89BA;
+      position: relative;
+      padding: 96px 0;
+      border-top: 1px solid var(--nx-border);
+      background:
+        radial-gradient(ellipse 68% 52% at 18% 14%, rgba(124, 58, 237, 0.20), transparent 64%),
+        radial-gradient(ellipse 58% 48% at 86% 80%, rgba(168, 85, 247, 0.16), transparent 66%),
+        linear-gradient(180deg, rgba(6, 4, 10, 0.92) 0%, rgba(10, 6, 18, 0.96) 52%, rgba(6, 4, 10, 0.94) 100%);
+      overflow: hidden;
+    }
+
+    @media (max-width: 767px) {
+      .community-band { padding: 68px 0; }
+    }
+
+    .community-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(168, 85, 247, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 18%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 18%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .community-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    /* Arte exclusiva de marca + copy principal */
+    .support-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 960px) {
+      .support-layout {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: 36px;
+      }
+    }
+
+    .support-art-panel {
+      position: relative;
+      border-radius: 22px;
+      padding: 36px 30px;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 24%, rgba(124, 58, 237, 0.32), transparent 62%),
+        linear-gradient(155deg, rgba(18, 11, 31, 0.96), rgba(6, 4, 10, 0.98));
+      border: 1px solid var(--nx-border);
+      box-shadow:
+        inset 0 1px 0 rgba(216, 180, 254, 0.24),
+        0 32px 72px -30px rgba(0, 0, 0, 0.92),
+        0 0 80px -38px var(--nx-glow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    @media (max-width: 520px) {
+      .support-art-panel { padding: 26px 20px; }
+    }
+
+    .support-art-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.16;
+      filter: hue-rotate(255deg) saturate(1.45) contrast(1.1);
+      pointer-events: none;
+    }
+
+    .support-art-waves {
+      position: absolute;
+      right: -12%;
+      bottom: -14%;
+      width: min(460px, 95%);
+      height: auto;
+      opacity: 0.26;
+      pointer-events: none;
+    }
+
+    .support-art-panel > *:not(.support-art-bg):not(.support-art-waves) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .nx-brand-showcase {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nx-logo-frame {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(192, 132, 252, 0.26), transparent 60%),
+        linear-gradient(145deg, #160D28, #050309);
+      border: 1px solid var(--nx-border-strong);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 18px 40px -16px rgba(0, 0, 0, 0.92),
+        0 0 38px -12px rgba(168, 85, 247, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nx-logo-frame svg {
+      width: 62px;
+      height: 62px;
+      display: block;
+    }
+
+    .nx-brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .nx-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      color: var(--nx-purple-bright);
+      text-transform: uppercase;
+    }
+
+    .nx-wordmark-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E9D5FF 58%, #A855F7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nx-wordmark-sub {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--nx-muted);
+    }
+
+    .support-copy h2 {
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      color: var(--nx-text);
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    .support-copy p {
+      font-size: 0.97rem;
+      color: var(--nx-muted);
+      line-height: 1.72;
+      margin-bottom: 13px;
+    }
+
+    .support-copy p:last-child { margin-bottom: 0; }
+
+    .support-manifesto {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(168, 85, 247, 0.22);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.06rem;
+      color: #E9D5FF;
+    }
+
+    /* Card exclusivo PIX */
+    .pix-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 32px 28px;
+      background:
+        radial-gradient(ellipse 90% 55% at 88% 8%, rgba(168, 85, 247, 0.22), transparent 62%),
+        linear-gradient(165deg, rgba(19, 12, 34, 0.96), rgba(7, 5, 12, 0.98));
+      border: 1px solid var(--nx-border-strong);
+      box-shadow:
+        inset 0 1px 0 rgba(233, 213, 255, 0.24),
+        0 34px 76px -28px rgba(0, 0, 0, 0.95),
+        0 0 60px -30px var(--nx-glow);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    @media (max-width: 520px) {
+      .pix-card { padding: 24px 18px; }
+    }
+
+    .pix-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.22);
+    }
+
+    .pix-card-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .pix-card-brand svg {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .pix-card-brand span {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--nx-text);
+      white-space: nowrap;
+    }
+
+    .pix-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: rgba(124, 58, 237, 0.22);
+      border: 1px solid rgba(192, 132, 252, 0.44);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #F3E8FF;
+      white-space: nowrap;
+    }
+
+    .pix-badge svg { width: 15px; height: 15px; color: #C084FC; flex-shrink: 0; }
+
+    .pix-card-head h3 {
+      font-size: clamp(1.7rem, 2.8vw, 2.15rem);
+      color: var(--nx-text);
+      margin-bottom: 6px;
+    }
+
+    .pix-card-head p {
+      font-size: 0.9rem;
+      color: var(--nx-muted);
+      line-height: 1.55;
+    }
+
+    .pix-key-box {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(5, 3, 10, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.36);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pix-key-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--nx-dim);
+      text-transform: uppercase;
+    }
+
+    .pix-key-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.25rem, 4.5vw, 1.62rem);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+      user-select: all;
+      -webkit-user-select: all;
+      word-break: break-all;
+      cursor: text;
+    }
+
+    .pix-key-value:focus-visible {
+      outline: 2px solid var(--nx-purple-bright);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .pix-copy-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #9333EA 0%, #7C3AED 55%, #A855F7 100%);
+      color: #FFFFFF;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid rgba(233, 213, 255, 0.36);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 14px 30px -10px rgba(124, 58, 237, 0.65);
+      transition: transform 0.18s var(--ease), box-shadow 0.22s var(--ease), filter 0.18s var(--ease), background 0.22s var(--ease);
+    }
+
+    .pix-copy-btn:hover {
+      transform: translateY(-1.5px);
+      filter: brightness(1.08);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        0 18px 36px -10px rgba(168, 85, 247, 0.72);
+    }
+
+    .pix-copy-btn:active { transform: translateY(0); }
+
+    .pix-copy-btn:focus-visible {
+      outline: 2px solid #E9D5FF;
+      outline-offset: 3px;
+    }
+
+    .pix-copy-btn.copied {
+      background: linear-gradient(135deg, #6D28D9 0%, #7E22CE 100%);
+      border-color: rgba(233, 213, 255, 0.68);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        0 0 0 3px rgba(192, 132, 252, 0.24),
+        0 14px 32px -10px rgba(168, 85, 247, 0.7);
+    }
+
+    .pix-copy-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .pix-feedback {
+      min-height: 22px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--nx-purple-bright);
+      text-align: center;
+      line-height: 1.45;
+      transition: opacity 0.2s var(--ease);
+    }
+
+    .pix-feedback.error { color: #FCA5A5; }
+
+    .pix-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(168, 85, 247, 0.2);
+      font-size: 0.85rem;
+      color: var(--nx-muted);
+    }
+
+    .pix-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .pix-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--nx-purple-bright);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .pix-disclaimer {
+      font-size: 0.79rem;
+      color: var(--nx-dim);
+      line-height: 1.55;
+      padding-top: 12px;
+      border-top: 1px solid rgba(168, 85, 247, 0.14);
+    }
+
+    /* Comunidade NEXUS — 3 pilares editoriais */
+    .community-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(168, 85, 247, 0.22);
+    }
+
+    .community-header h3 {
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      color: var(--nx-text);
+    }
+
+    .community-header p {
+      max-width: 52ch;
+      font-size: 0.94rem;
+      color: var(--nx-muted);
+      line-height: 1.62;
+    }
+
+    .community-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    @media (min-width: 780px) {
+      .community-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .community-card {
+      padding: 24px;
+      border-radius: 18px;
+      background: var(--nx-surface);
+      border: 1px solid var(--nx-border);
+      box-shadow: inset 0 1px 0 rgba(216, 180, 254, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .community-card:hover {
+      border-color: var(--nx-border-strong);
+      transform: translateY(-2px);
+    }
+
+    .community-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.48rem;
+      font-weight: 600;
+      color: var(--nx-text);
+      line-height: 1.15;
+    }
+
+    .community-card p {
+      font-size: 0.89rem;
+      color: var(--nx-muted);
+      line-height: 1.62;
+      flex: 1;
+    }
+
+    .community-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .btn-violet-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: rgba(124, 58, 237, 0.14);
+      border: 1px solid var(--nx-border-strong);
+      color: #F3E8FF;
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.18s var(--ease), transform 0.18s var(--ease);
+    }
+    .btn-violet-outline:hover {
+      background: rgba(168, 85, 247, 0.24);
+      transform: translateY(-1px);
+    }
+    .btn-violet-outline svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .community-goals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+      .reveal-ready { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <a href="#main" class="skip-link">Pular para o conteúdo</a>
+
+  <!-- VÍDEO DE FUNDO LEVE COM CAPA WEBP -->
+  <div class="video-stage" aria-hidden="true">
+    <video
+      id="bgVideo"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="./assets/bg-poster.webp"
+    >
+      <source src="./assets/bg-video.mp4" type="video/mp4" />
+    </video>
+    <div class="video-scrim-editorial"></div>
+    <div class="video-scrim-tint"></div>
+    <div class="video-scrim-scroll"></div>
+  </div>
+
+  <div class="page-content">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand">NEXUS <em>MEDIA</em></a>
+
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="#galeria">Por dentro</a>
+          <a href="#equalizador">Equalizador</a>
+          <a href="#temas">Temas</a>
+          <a href="#downloads">Downloads</a>
+          <a href="#comunidade">Comunidade</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#downloads" class="btn btn-primary btn-sm nav-dl-btn">Baixar agora</a>
+          <button
+            type="button"
+            class="menu-btn"
+            id="menuBtn"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="mobileDrawer" aria-label="Menu móvel">
+      <div class="drawer-head">
+        <span class="brand">NEXUS <em>MEDIA</em></span>
+        <button type="button" class="menu-btn" id="drawerClose" aria-label="Fechar menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <a href="#galeria" class="drawer-link">Veja por dentro</a>
+      <a href="#destaques" class="drawer-link">Recursos</a>
+      <a href="#equalizador" class="drawer-link">Equalizador</a>
+      <a href="#temas" class="drawer-link">Temas</a>
+      <a href="#downloads" class="drawer-link">Downloads</a>
+      <a href="#comunidade" class="drawer-link">Comunidade &amp; Apoio</a>
+      <a href="#faq" class="drawer-link">Perguntas frequentes</a>
+      <a href="#downloads" class="btn btn-primary" style="margin-top: 18px; width: 100%;">Baixar agora</a>
+    </aside>
+
+    <main id="main">
+      <!-- 1. TOPO -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-slogan">Your Media. Your Space. Your Experience.</p>
+            <h1>Sua mídia. <span class="h1-italic">Seu espaço.</span> Sua experiência.</h1>
+            <p class="hero-lead">Músicas, vídeos, fotos e documentos em um só lugar, direto no seu aparelho.</p>
+
+            <div class="hero-cta-wrap">
+              <div class="primary-cta-col">
+                <a href="#downloads" class="btn btn-primary btn-lg" id="heroPrimaryBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span id="heroPrimaryLabel">Baixar NEXUS MEDIA</span>
+                </a>
+                <span class="hero-cta-sub" id="heroPrimaryMeta">v2.0.0 · Windows, Android, Linux e iOS</span>
+              </div>
+
+              <a
+                href="https://nexusmedia.surge.sh/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline btn-lg"
+              >
+                Testar no navegador
+              </a>
+            </div>
+          </div>
+
+          <!-- Moldura de computador + celular com prévia da interface -->
+          <div class="hero-stage" aria-label="Prévia da interface do NEXUS MEDIA no computador e no celular">
+            <div class="device-desktop">
+              <div class="device-bar">
+                <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span>NEXUS MEDIA · Biblioteca local</span>
+                <span class="mono" data-release-version>v2.0.0</span>
+              </div>
+              <div class="app-shell">
+                <div class="app-sidebar">
+                  <div class="app-side-brand">NEXUS</div>
+                  <div class="app-nav-item active">Músicas</div>
+                  <div class="app-nav-item">Vídeos</div>
+                  <div class="app-nav-item">Galeria</div>
+                  <div class="app-nav-item">Documentos</div>
+                  <div class="app-nav-item">Equalizador</div>
+                  <div class="app-nav-item">Conversor</div>
+                  <div class="app-nav-item">Rede local</div>
+                </div>
+                <div class="app-main">
+                  <div class="app-hero-banner">
+                    <img class="app-banner-wash" data-theme-art="primary" src="./assets/art-crimson-velvet.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" />
+                    <div>
+                      <div class="app-banner-title">Sua biblioteca offline</div>
+                      <div class="app-banner-sub">Pronta para tocar sem internet</div>
+                    </div>
+                    <div class="mini-play" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+                    </div>
+                  </div>
+                  <div class="app-cards-row">
+                    <div class="app-tile">
+                      <div class="app-cover">
+                        <img data-theme-art="primary" src="./assets/art-crimson-velvet.webp" alt="Capa Sessão Noturna" loading="eager" decoding="async" referrerpolicy="no-referrer" />
+                      </div>
+                      <div class="app-tile-t">Sessão Noturna</div>
+                      <div class="app-tile-s">Playlist</div>
+                    </div>
+                    <div class="app-tile">
+                      <div class="app-cover alt-1">
+                        <img data-theme-art="secondary" src="./assets/art-obsidian-waves.webp" alt="Capa Acústicos" loading="eager" decoding="async" referrerpolicy="no-referrer" />
+                      </div>
+                      <div class="app-tile-t">Acústicos</div>
+                      <div class="app-tile-s">FLAC · WAV</div>
+                    </div>
+                    <div class="app-tile">
+                      <div class="app-cover alt-2">
+                        <img data-theme-art="tertiary" src="./assets/art-ivory-marble.webp" alt="Capa Favoritas" loading="eager" decoding="async" referrerpolicy="no-referrer" />
+                      </div>
+                      <div class="app-tile-t">Favoritas</div>
+                      <div class="app-tile-s">Letras LRC</div>
+                    </div>
+                  </div>
+                  <div class="app-player-bar">
+                    <span class="app-tile-t">Faixa local</span>
+                    <div class="app-progress"><span></span></div>
+                    <span class="mono" style="font-size: 0.66rem; color: var(--ui-muted);">EQ 10b</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="device-phone" aria-hidden="true">
+              <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="phone-cover">
+                  <img data-theme-art="primary" src="./assets/art-crimson-velvet.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" />
+                </div>
+                <div>
+                  <div class="phone-title">Reprodução local</div>
+                  <div class="phone-sub">Letra sincronizada · Offline</div>
+                </div>
+                <div class="phone-bars">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="hero-rail">
+            <div class="video-controls" aria-label="Controles do vídeo de fundo">
+              <button type="button" class="ctrl-btn" id="videoToggleBtn" aria-pressed="false">
+                <svg id="videoToggleIcon" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="5" width="4" height="14" rx="1" />
+                  <rect x="14" y="5" width="4" height="14" rx="1" />
+                </svg>
+                <span id="videoToggleLabel">Pausar fundo</span>
+              </button>
+
+              <div class="seg-group" role="group" aria-label="Intensidade do fundo">
+                <button type="button" class="seg-btn" data-atm="cinema" aria-pressed="false">Cinema</button>
+                <button type="button" class="seg-btn active" data-atm="balanced" aria-pressed="true">Equilibrado</button>
+                <button type="button" class="seg-btn" data-atm="focus" aria-pressed="false">Foco</button>
+              </div>
+            </div>
+
+            <a href="#galeria" style="font-size: 0.84rem; color: var(--text-muted); white-space: nowrap;">
+              Ver o app por dentro ↓
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. FAIXA DE CONFIANÇA -->
+      <section class="trust-strip" aria-label="Compromissos do aplicativo">
+        <div class="container">
+          <div class="trust-grid">
+            <div class="trust-item">
+              <strong>Funciona offline</strong>
+              <span>Músicas, vídeos, fotos e documentos disponíveis mesmo sem internet.</span>
+            </div>
+            <div class="trust-item">
+              <strong>Sem anúncios</strong>
+              <span>Experiência limpa, sem interrupções e sem banners enquanto você ouve ou assiste.</span>
+            </div>
+            <div class="trust-item">
+              <strong>Sem conta obrigatória</strong>
+              <span>Instale, aponte suas pastas locais e comece a usar imediatamente.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. GALERIA "VEJA POR DENTRO" -->
+      <section class="band" id="galeria">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <span class="section-kicker">Interface</span>
+              <h2>Veja por dentro</h2>
+              <p>Deslize para conhecer as telas principais e toque em qualquer quadro para ampliar.</p>
+            </div>
+            <div class="gallery-controls" aria-label="Navegar na galeria">
+              <button type="button" class="icon-btn" id="galPrev" aria-label="Tela anterior">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="galNext" aria-label="Próxima tela">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="gallery-track" id="galleryTrack">
+            <button type="button" class="shot-card spotlight-surface" data-shot="biblioteca">
+              <div class="shot-frame" aria-hidden="true">
+                <div style="font-size:0.7rem;color:var(--ui-muted);">Biblioteca inteligente</div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <div class="ui-row"><div class="ui-row-lead"><div class="ui-row-thumb"><img class="shot-art-img" src="./assets/art-crimson-velvet.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div><span>Mais reproduzidas</span></div><span>Pasta local</span></div>
+                  <div class="ui-row"><div class="ui-row-lead"><div class="ui-row-thumb"><img class="shot-art-img" src="./assets/art-obsidian-waves.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div><span>Adicionadas recentemente</span></div><span>Áudio · Vídeo</span></div>
+                  <div class="ui-row"><div class="ui-row-lead"><div class="ui-row-thumb"><img class="shot-art-img" src="./assets/art-cobalt-glass.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div><span>Álbuns &amp; playlists</span></div><span>Offline</span></div>
+                  <div class="ui-row"><span>Duplicados prováveis</span><span>Revisar</span></div>
+                </div>
+              </div>
+              <div class="shot-caption">
+                <h3>Biblioteca</h3>
+                <p>Filtros inteligentes por recentes, favoritas, sem capa, álbuns incompletos e duplicados.</p>
+              </div>
+              <span class="shot-expand">Ampliar tela</span>
+            </button>
+
+            <button type="button" class="shot-card spotlight-surface" data-shot="player">
+              <div class="shot-frame" aria-hidden="true">
+                <img class="shot-frame-bg" data-theme-art="primary" src="./assets/art-crimson-velvet.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                <div class="shot-frame-scrim"></div>
+                <div style="font-size:0.7rem;color:var(--ui-muted);">Player &amp; letras sincronizadas</div>
+                <div class="ui-lyrics">
+                  <span>O som ocupa o espaço vazio</span>
+                  <span class="current">Entre o silêncio e a próxima nota</span>
+                  <span>Tudo toca direto no seu aparelho</span>
+                </div>
+                <div class="app-progress"><span></span></div>
+              </div>
+              <div class="shot-caption">
+                <h3>Player</h3>
+                <p>Reprodução de áudio e vídeo com letras sincronizadas e controles claros.</p>
+              </div>
+              <span class="shot-expand">Ampliar tela</span>
+            </button>
+
+            <button type="button" class="shot-card spotlight-surface" data-shot="eq">
+              <div class="shot-frame" aria-hidden="true">
+                <img class="shot-frame-bg" src="./assets/art-obsidian-waves.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                <div class="shot-frame-scrim"></div>
+                <div style="font-size:0.7rem;color:var(--ui-muted);">Equalizador de 10 bandas</div>
+                <div class="ui-bars-eq">
+                  <i style="height:68%"></i><i style="height:56%"></i><i style="height:40%"></i>
+                  <i style="height:48%"></i><i style="height:62%"></i><i style="height:74%"></i>
+                  <i style="height:64%"></i><i style="height:52%"></i><i style="height:78%"></i>
+                  <i style="height:86%"></i>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.62rem;color:var(--ui-muted);">
+                  <span>31 Hz</span><span>250 Hz</span><span>1 kHz</span><span>4 kHz</span><span>16 kHz</span>
+                </div>
+              </div>
+              <div class="shot-caption">
+                <h3>Equalizador</h3>
+                <p>Dez bandas ajustáveis em tempo real para adaptar graves, médios e agudos ao seu fone.</p>
+              </div>
+              <span class="shot-expand">Ampliar tela</span>
+            </button>
+
+            <button type="button" class="shot-card spotlight-surface" data-shot="temas">
+              <div class="shot-frame" aria-hidden="true">
+                <div style="font-size:0.7rem;color:var(--ui-muted);">Seletor de temas</div>
+                <div class="ui-theme-trio">
+                  <div class="ui-theme-tile"><img class="shot-art-img" src="./assets/art-crimson-velvet.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span>Dark Romance</span></div>
+                  <div class="ui-theme-tile"><img class="shot-art-img" src="./assets/art-ivory-marble.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span>Johan Liebert</span></div>
+                  <div class="ui-theme-tile"><img class="shot-art-img" src="./assets/art-cobalt-glass.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span>BLUE — OCEANO</span></div>
+                </div>
+                <div style="font-size:0.66rem;color:var(--ui-muted);">Troque o visual inteiro em um clique</div>
+              </div>
+              <div class="shot-caption">
+                <h3>Temas</h3>
+                <p>Troque o visual inteiro do app em segundos com vários temas prontos.</p>
+              </div>
+              <span class="shot-expand">Ampliar tela</span>
+            </button>
+
+            <button type="button" class="shot-card spotlight-surface" data-shot="galeria">
+              <div class="shot-frame" aria-hidden="true">
+                <div style="font-size:0.7rem;color:var(--ui-muted);">Galeria, vídeos e documentos</div>
+                <div class="ui-gallery-grid">
+                  <div><img class="shot-art-img" src="./assets/art-crimson-velvet.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+                  <div><img class="shot-art-img" src="./assets/art-ivory-marble.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+                  <div><img class="shot-art-img" src="./assets/art-cobalt-glass.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+                  <div><img class="shot-art-img" src="./assets/art-obsidian-waves.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+                  <div><img class="shot-art-img" src="./assets/bg-poster.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+                  <div style="display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:0.62rem;color:var(--ui-muted);">PDF · MD</div>
+                </div>
+                <div style="font-size:0.66rem;color:var(--ui-muted);margin-top:8px;">Fotos · Vídeos · Leitor de documentos</div>
+              </div>
+              <div class="shot-caption">
+                <h3>Galeria</h3>
+                <p>Organize fotos, vídeos e documentos no mesmo espaço, sem trocar de aplicativo.</p>
+              </div>
+              <span class="shot-expand">Ampliar tela</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TRÊS DESTAQUES GRANDES ALTERNANDO IMAGEM E TEXTO -->
+      <section class="band band-divider" id="destaques">
+        <div class="container">
+          <div class="spotlights">
+            <!-- Destaque 1: Som -->
+            <div class="spotlight-row reveal-target">
+              <div class="spotlight-media spotlight-surface" aria-hidden="true">
+                <div class="spotlight-art-wrap">
+                  <img data-theme-art="primary" src="./assets/art-crimson-velvet.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                  <div class="spotlight-art-scrim"></div>
+                </div>
+                <div class="spotlight-header">
+                  <div class="spotlight-cover">
+                    <img data-theme-art="primary" src="./assets/art-crimson-velvet.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                  </div>
+                  <div class="spotlight-meta">
+                    <strong>Ajuste em tempo real</strong>
+                    <span>Audio &amp; Video · Equalizador 10 bandas</span>
+                  </div>
+                </div>
+                <div class="ui-bars-eq" style="height: 112px;">
+                  <i style="height:74%"></i><i style="height:64%"></i><i style="height:46%"></i>
+                  <i style="height:52%"></i><i style="height:66%"></i><i style="height:78%"></i>
+                  <i style="height:70%"></i><i style="height:58%"></i><i style="height:82%"></i>
+                  <i style="height:88%"></i>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-secondary);">
+                  <span>31 Hz</span><span>250 Hz</span><span>1 kHz</span><span>4 kHz</span><span>16 kHz</span>
+                </div>
+              </div>
+              <div class="spotlight-copy">
+                <span class="section-kicker">Som</span>
+                <h3>Seu som do seu jeito</h3>
+                <p>Ouça músicas e vídeos com ajuste fino de áudio direto no aparelho. O equalizador de 10 bandas e as letras sincronizadas deixam cada sessão mais envolvente.</p>
+                <ul class="spotlight-list">
+                  <li>Equalizador de 10 bandas com presets e ajuste manual</li>
+                  <li>Player de áudio e vídeo integrados</li>
+                  <li>Letras sincronizadas para acompanhar cada faixa</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Destaque 2: Organização -->
+            <div class="spotlight-row reverse reveal-target">
+              <div class="spotlight-media spotlight-surface" aria-hidden="true">
+                <div class="spotlight-art-wrap">
+                  <img data-theme-art="secondary" src="./assets/art-obsidian-waves.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                  <div class="spotlight-art-scrim"></div>
+                </div>
+                <div class="ui-row"><div class="ui-row-lead"><div class="ui-row-thumb"><img src="./assets/art-crimson-velvet.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div><span>Músicas &amp; playlists</span></div><span>Biblioteca inteligente</span></div>
+                <div class="ui-row"><div class="ui-row-lead"><div class="ui-row-thumb"><img src="./assets/art-cobalt-glass.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div><span>Vídeos &amp; galeria</span></div><span>Acesso direto</span></div>
+                <div class="ui-row"><div class="ui-row-lead"><div class="ui-row-thumb"><img src="./assets/art-ivory-marble.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div><span>Leitor de documentos</span></div><span>PDF · TXT · MD</span></div>
+                <div class="ui-row"><span>Conversor &amp; rede local</span><span>Entre aparelhos</span></div>
+              </div>
+              <div class="spotlight-copy">
+                <span class="section-kicker">Organização</span>
+                <h3>Tudo encontrado sem esforço</h3>
+                <p>Em vez de espalhar seus arquivos em vários apps, centralize músicas, vídeos, fotos e documentos em uma biblioteca inteligente com ferramentas práticas para o dia a dia.</p>
+                <ul class="spotlight-list">
+                  <li>Filtros automáticos para recentes, sem capa e duplicados</li>
+                  <li>Conversor de arquivos integrado</li>
+                  <li>Transferência pela rede local entre dispositivos</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Destaque 3: Privacidade -->
+            <div class="spotlight-row reveal-target">
+              <div class="spotlight-media spotlight-surface" aria-hidden="true">
+                <div class="spotlight-art-wrap">
+                  <img src="./assets/art-obsidian-waves.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                  <div class="spotlight-art-scrim"></div>
+                </div>
+                <div class="ui-row"><span>Armazenamento</span><span>No seu aparelho</span></div>
+                <div class="ui-row"><span>Conta obrigatória</span><span>Não exige</span></div>
+                <div class="ui-row"><span>Anúncios</span><span>Nenhum</span></div>
+                <div class="ui-row"><span>Backup</span><span>Arquivo ZIP</span></div>
+              </div>
+              <div class="spotlight-copy">
+                <span class="section-kicker">Privacidade</span>
+                <h3>Seu acervo fica com você</h3>
+                <p>Arquitetura local-first: sua mídia permanece no seu dispositivo e você não depende de nuvem para abrir o que já é seu. Quando quiser migrar de aparelho, basta exportar o backup em ZIP.</p>
+                <ul class="spotlight-list">
+                  <li>Funciona sem internet após a instalação</li>
+                  <li>Sem login ou cadastro obrigatório</li>
+                  <li>Backup em ZIP para guardar ou restaurar tudo</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. DEMONSTRAÇÃO DO EQUALIZADOR -->
+      <section class="band band-divider" id="equalizador">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <span class="section-kicker">Demonstração interativa</span>
+              <h2>Seu som do seu jeito</h2>
+              <p>Arraste as 10 bandas ou escolha um preset. Toque em “Ouvir a diferença” para testar um acorde suave passando pelo equalizador em tempo real.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="audioTestBtn" aria-pressed="false">
+              <svg id="audioTestIcon" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="8 5 19 12 8 19 8 5"/>
+              </svg>
+              <span id="audioTestLabel">Ouvir a diferença</span>
+            </button>
+          </div>
+
+          <div class="eq-box">
+            <div class="eq-toolbar">
+              <div class="eq-presets" role="group" aria-label="Presets do equalizador">
+                <button type="button" class="preset-btn active" data-preset="flat">Equilibrado</button>
+                <button type="button" class="preset-btn" data-preset="bass">Graves fortes</button>
+                <button type="button" class="preset-btn" data-preset="vocal">Voz nítida</button>
+                <button type="button" class="preset-btn" data-preset="cinema">Cinema</button>
+                <button type="button" class="preset-btn" data-preset="midnight">Noite</button>
+              </div>
+              <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">31 Hz — 16 kHz</span>
+            </div>
+
+            <div class="eq-canvas-wrap">
+              <div class="eq-stage">
+                <canvas id="eqLiveCanvas" aria-hidden="true"></canvas>
+                <svg class="eq-curve" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="eqFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="currentColor" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="0" y1="50" x2="1000" y2="50" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 6" />
+                  <path id="eqAreaPath" fill="url(#eqFill)" style="color: var(--accent);" />
+                  <path id="eqLinePath" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="eq-sliders" id="eqSliders"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. TEMAS -->
+      <section class="band band-divider" id="temas">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <span class="section-kicker">Aparência</span>
+              <h2>Escolha o clima do seu player</h2>
+              <p>Clique em um dos três temas principais para mudar as cores desta página e ver a captura atualizada ao lado.</p>
+            </div>
+          </div>
+
+          <div class="themes-layout">
+            <div class="theme-list" role="group" aria-label="Escolher tema">
+              <button type="button" class="theme-card active" data-theme-pick="dark-romance" aria-pressed="true">
+                <div class="swatch-mini" aria-hidden="true">
+                  <span style="background:#0A090B;"></span>
+                  <span style="background:#680012;"></span>
+                  <span style="background:#FF2E4C;"></span>
+                </div>
+                <div class="theme-info">
+                  <h3>Dark Romance</h3>
+                  <p>Preto profundo, contraste suave e destaque carmesim.</p>
+                </div>
+                <span class="theme-state" data-theme-state>Ativo</span>
+              </button>
+
+              <button type="button" class="theme-card" data-theme-pick="johan-liebert" aria-pressed="false">
+                <div class="swatch-mini" aria-hidden="true">
+                  <span style="background:#EAE5DA;"></span>
+                  <span style="background:#7C6945;"></span>
+                  <span style="background:#C7AD7C;"></span>
+                </div>
+                <div class="theme-info">
+                  <h3>Johan Liebert</h3>
+                  <p>Visual editorial claro com tons de marfim e ouro antigo.</p>
+                </div>
+                <span class="theme-state" data-theme-state>Aplicar</span>
+              </button>
+
+              <button type="button" class="theme-card" data-theme-pick="blue-oceano" aria-pressed="false">
+                <div class="swatch-mini" aria-hidden="true">
+                  <span style="background:#060917;"></span>
+                  <span style="background:#075B9A;"></span>
+                  <span style="background:#28A9FF;"></span>
+                </div>
+                <div class="theme-info">
+                  <h3>BLUE — OCEANO</h3>
+                  <p>Azul noturno profundo com contraste frio e limpo.</p>
+                </div>
+                <span class="theme-state" data-theme-state>Aplicar</span>
+              </button>
+            </div>
+
+            <div class="theme-preview-box" aria-live="polite">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--ui-muted);">
+                <span>Prévia do tema</span>
+                <span class="mono" id="themePreviewName">Dark Romance</span>
+              </div>
+              <div class="theme-preview-feature">
+                <img id="themePreviewHeroImg" src="./assets/art-crimson-velvet.webp" alt="Prévia visual do tema selecionado" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                <div class="theme-preview-caption">
+                  <div>
+                    <div class="app-banner-title" id="themePreviewQuote">“A música também é uma forma de liberdade.”</div>
+                    <div class="app-banner-sub">Cores, superfícies e destaque atualizados ao vivo</div>
+                  </div>
+                  <div class="mini-play" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+                  </div>
+                </div>
+              </div>
+              <div class="app-cards-row">
+                <div class="app-tile">
+                  <div class="app-cover">
+                    <img data-theme-art="primary" src="./assets/art-crimson-velvet.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                  </div>
+                  <div class="app-tile-t">Player</div>
+                  <div class="app-tile-s">Áudio &amp; vídeo</div>
+                </div>
+                <div class="app-tile">
+                  <div class="app-cover alt-1">
+                    <img data-theme-art="secondary" src="./assets/art-obsidian-waves.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                  </div>
+                  <div class="app-tile-t">Biblioteca</div>
+                  <div class="app-tile-s">Local-first</div>
+                </div>
+                <div class="app-tile">
+                  <div class="app-cover alt-2">
+                    <img data-theme-art="tertiary" src="./assets/art-ivory-marble.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                  </div>
+                  <div class="app-tile-t">Galeria</div>
+                  <div class="app-tile-s">Fotos &amp; docs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="theme-note">O app também traz vários outros temas prontos e opções de personalização visual.</p>
+        </div>
+      </section>
+
+      <!-- 7. DOWNLOADS -->
+      <section class="band band-divider" id="downloads">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <span class="section-kicker">Versão <span data-release-version>v2.0.0</span></span>
+              <h2>Baixar o NEXUS MEDIA</h2>
+              <p>Escolha seu sistema operacional. O cartão do seu aparelho aparece destacado automaticamente.</p>
+            </div>
+          </div>
+
+          <div class="dl-grid">
+            <!-- Android -->
+            <article class="dl-card spotlight-surface" data-platform="android">
+              <div class="dl-top">
+                <div class="dl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341a1.045 1.045 0 1 1 0-2.09 1.045 1.045 0 0 1 0 2.09zm-11.046 0a1.045 1.045 0 1 1 0-2.09 1.045 1.045 0 0 1 0 2.09zm11.405-6.02 1.997-3.46a.454.454 0 0 0-.165-.62.454.454 0 0 0-.62.165l-2.022 3.5A12.07 12.07 0 0 0 12 8.23c-1.76 0-3.43.38-4.95 1.06L4.99 5.75a.454.454 0 0 0-.62-.165.454.454 0 0 0-.165.62l1.997 3.46C2.69 11.04.5 14.208.5 17.85h23c0-3.642-2.19-6.81-5.618-8.529z"/></svg>
+                </div>
+                <span class="dl-rec" data-rec-badge></span>
+              </div>
+              <h3>Android</h3>
+              <p class="dl-meta">APK universal · 10,04 MB · Android 8.0+</p>
+              <p class="dl-desc">Instale direto no celular ou tablet para ouvir e organizar sua coleção mesmo sem internet.</p>
+              <p class="dl-note">Como o APK é baixado fora da Play Store, o Android pode exibir um aviso padrão. Confira o arquivo em “Verificar arquivo” antes de instalar.</p>
+              <div class="dl-actions">
+                <a href="https://github.com/sukuna-101/realess/releases/download/v2.0.0/NEXUS-MEDIA-v2.0.0-android-universal.apk" class="btn btn-primary" id="dl-android" target="_blank" rel="noopener noreferrer">Baixar APK</a>
+              </div>
+            </article>
+
+            <!-- Windows -->
+            <article class="dl-card spotlight-surface" data-platform="windows">
+              <div class="dl-top">
+                <div class="dl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3v-6zm0 13 7.5 1v-7H3v6zm8.5-14.2L21 3v8.5h-9.5V4.3zm0 15.4L21 21v-8.5h-9.5v7.2z"/></svg>
+                </div>
+                <span class="dl-rec" data-rec-badge></span>
+              </div>
+              <h3>Windows</h3>
+              <p class="dl-meta">Setup 87,29 MB · Portátil 87,07 MB · 64-bit</p>
+              <p class="dl-desc">Escolha o instalador tradicional ou a versão portátil que abre sem instalar no Windows 10/11.</p>
+              <p class="dl-note">Por ser distribuído fora da Microsoft Store, o SmartScreen pode pedir confirmação na primeira abertura. Não desative seu antivírus; se preferir, confira o SHA-256 abaixo.</p>
+              <div class="dl-actions">
+                <a href="https://github.com/sukuna-101/realess/releases/download/v2.0.0/NEXUS-MEDIA-Setup-2.0.0-x64.exe" class="btn btn-primary" id="dl-windows" target="_blank" rel="noopener noreferrer">Instalador EXE</a>
+                <a href="https://github.com/sukuna-101/realess/releases/download/v2.0.0/NEXUS-MEDIA-Portable-2.0.0-x64.exe" class="btn btn-outline" id="dl-windows-portable" target="_blank" rel="noopener noreferrer">Portátil</a>
+              </div>
+            </article>
+
+            <!-- Linux -->
+            <article class="dl-card spotlight-surface" data-platform="linux">
+              <div class="dl-top">
+                <div class="dl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                </div>
+                <span class="dl-rec" data-rec-badge></span>
+              </div>
+              <h3>Linux</h3>
+              <p class="dl-meta">.deb 79,59 MB · AppImage 113,08 MB · x86_64</p>
+              <p class="dl-desc">Use o pacote .deb em Debian, Ubuntu, Mint e Pop!_OS ou o AppImage portátil em outras distribuições.</p>
+              <div class="dl-actions">
+                <a href="https://github.com/sukuna-101/realess/releases/download/v2.0.0/NEXUS-MEDIA-2.0.0-amd64.deb" class="btn btn-primary" id="dl-deb" target="_blank" rel="noopener noreferrer">Baixar .deb</a>
+                <a href="https://github.com/sukuna-101/realess/releases/download/v2.0.0/NEXUS-MEDIA-2.0.0-x86_64.AppImage" class="btn btn-outline" id="dl-appimage" target="_blank" rel="noopener noreferrer">AppImage</a>
+              </div>
+            </article>
+
+            <!-- iOS (app web primeiro, IPA não assinado em segundo) -->
+            <article class="dl-card spotlight-surface" data-platform="ios">
+              <div class="dl-top">
+                <div class="dl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                </div>
+                <span class="dl-rec" data-rec-badge></span>
+              </div>
+              <h3>iPhone &amp; iPad</h3>
+              <p class="dl-meta">App web recomendado · IPA 6,23 MB</p>
+              <p class="dl-desc">No iOS, a forma mais simples é abrir o app no Safari e tocar em Compartilhar → Adicionar à Tela de Início.</p>
+              <p class="dl-note">O arquivo IPA disponível não é assinado pela Apple e exige uma ferramenta externa para assinar e instalar.</p>
+              <div class="dl-actions">
+                <a href="https://nexusmedia.surge.sh/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Abrir no Safari</a>
+                <a href="https://github.com/sukuna-101/realess/releases/download/v2.0.0/NEXUS-MEDIA-v2.0.0-ios-unsigned.ipa" class="btn btn-outline" id="dl-ios" target="_blank" rel="noopener noreferrer">IPA (não assinado)</a>
+              </div>
+            </article>
+
+            <!-- Navegador / PWA -->
+            <article class="dl-card wide spotlight-surface" data-platform="web">
+              <div class="dl-top">
+                <div class="dl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <span class="dl-rec" data-rec-badge></span>
+              </div>
+              <h3>Usar no navegador</h3>
+              <p class="dl-meta">Windows · macOS · Linux · Android · iOS</p>
+              <p class="dl-desc">Experimente agora sem baixar instalador. Em navegadores compatíveis, você pode instalar o app na tela inicial ou na área de trabalho em um clique.</p>
+              <div class="dl-actions">
+                <a href="https://nexusmedia.surge.sh/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Testar no navegador</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Verificação SHA-256 recolhida -->
+          <div class="verify-box">
+            <div class="verify-head">
+              <div>
+                <strong>Verificar arquivo</strong>
+                <span>Confira o código SHA-256 para validar que o instalador baixado está íntegro.</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="toggleHashes" aria-expanded="false" aria-controls="hashesPanel">
+                Mostrar códigos
+              </button>
+            </div>
+            <div class="accordion-panel" id="hashesPanel">
+              <div class="accordion-inner">
+                <div class="hash-wrap">
+                  <table class="hash-table">
+                    <thead>
+                      <tr>
+                        <th>Arquivo</th>
+                        <th>Sistema</th>
+                        <th>SHA-256</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="hashTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. COMO INSTALAR -->
+      <section class="band band-divider" id="instalacao">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <span class="section-kicker">Guia rápido</span>
+              <h2>Como instalar</h2>
+              <p>Passos curtos para começar a usar no seu aparelho.</p>
+            </div>
+          </div>
+
+          <div class="guide-shell">
+            <div class="guide-tabs" role="tablist" aria-label="Escolher sistema">
+              <button type="button" class="guide-tab active" role="tab" aria-selected="true" data-guide="windows">Windows</button>
+              <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="android">Android</button>
+              <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="linux">Linux</button>
+              <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="ios">iPhone / iPad</button>
+              <button type="button" class="guide-tab" role="tab" aria-selected="false" data-guide="web">Navegador</button>
+            </div>
+            <div class="guide-body" id="guideBody"></div>
+            <div class="guide-cmd" id="guideCmd" hidden>
+              <code id="guideCmdText"></code>
+              <button type="button" class="copy-btn" id="copyGuideCmd">Copiar comando</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. NOVIDADES DA VERSÃO + 10. SOBRE O PROJETO -->
+      <section class="band band-divider" id="sobre">
+        <div class="container">
+          <div class="split-cards">
+            <div class="editorial-box spotlight-surface reveal-target">
+              <span class="section-kicker">Versão <span data-release-version>v2.0.0</span></span>
+              <h3>Novidades da versão</h3>
+              <p>A versão 2.0.0 reúne pacotes mais leves e distribuição completa para desktop e celular no mesmo lançamento.</p>
+              <div class="clean-list">
+                <div class="size-row"><span>Android APK universal</span><span>10,04 MB</span></div>
+                <div class="size-row"><span>Windows Instalador (x64)</span><span>87,29 MB</span></div>
+                <div class="size-row"><span>Windows Portátil (x64)</span><span>87,07 MB</span></div>
+                <div class="size-row"><span>Linux .deb (amd64)</span><span>79,59 MB</span></div>
+                <div class="size-row"><span>Linux AppImage (x86_64)</span><span>113,08 MB</span></div>
+                <div class="size-row"><span>iOS IPA (não assinado)</span><span>6,23 MB</span></div>
+              </div>
+            </div>
+
+            <div class="editorial-box spotlight-surface reveal-target">
+              <span class="section-kicker">Sobre o projeto</span>
+              <h3>Feito para quem quer posse da própria mídia</h3>
+              <p>O NEXUS MEDIA nasceu como uma central multimídia pessoal e local-first: reunir músicas, vídeos, fotos e documentos em um só lugar, com visual cuidado, sem anúncios e sem exigir conta ou nuvem.</p>
+              <ul class="clean-list">
+                <li><strong>Versão na web:</strong> <a href="https://nexusmedia.surge.sh/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px;">nexusmedia.surge.sh</a></li>
+                <li><strong>Lançamentos oficiais:</strong> <a href="https://github.com/sukuna-101/realess/releases" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px;">github.com/sukuna-101/realess</a></li>
+                <li><strong>Suporte e sugestões:</strong> abra uma issue na página do projeto no GitHub.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10b. NEXUS COMMUNITY & APOIE O NEXUS MEDIA (APOIO DIRETO VIA PIX) -->
+      <section class="community-band" id="comunidade" aria-labelledby="supportTitle">
+        <div class="container community-inner">
+          <div class="support-layout">
+            <!-- Arte exclusiva de marca e apresentação -->
+            <div class="support-art-panel spotlight-surface reveal-target">
+              <img class="support-art-bg" src="./assets/art-obsidian-waves.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+              <svg class="support-art-waves" viewBox="0 0 400 220" fill="none" aria-hidden="true">
+                <path d="M0 165 C90 120, 140 205, 220 140 C300 75, 340 160, 400 105" stroke="#A855F7" stroke-width="1.4" stroke-opacity="0.7" />
+                <path d="M0 185 C80 145, 160 220, 240 155 C315 95, 355 170, 400 128" stroke="#C084FC" stroke-width="1" stroke-opacity="0.45" />
+                <path d="M0 205 C110 170, 180 230, 260 175 C325 130, 365 182, 400 152" stroke="#7C3AED" stroke-width="1" stroke-opacity="0.55" />
+              </svg>
+
+              <div class="nx-brand-showcase">
+                <div class="nx-logo-frame" aria-hidden="true">
+                  <!-- Ícone oficial N angular preservado + identidade roxa metálica e coroa sutil -->
+                  <svg viewBox="0 0 64 64" fill="none" role="img" aria-label="Logo oficial NEXUS MEDIA">
+                    <defs>
+                      <linearGradient id="nxNGrad" x1="16" y1="18" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFFFFF" />
+                        <stop offset="52%" stop-color="#E9D5FF" />
+                        <stop offset="100%" stop-color="#A855F7" />
+                      </linearGradient>
+                      <linearGradient id="nxCrownGrad" x1="20" y1="6" x2="44" y2="16" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#C084FC" />
+                        <stop offset="50%" stop-color="#F3E8FF" />
+                        <stop offset="100%" stop-color="#7C3AED" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M22 15 L25 9 L32 13 L39 9 L42 15 Z" fill="url(#nxCrownGrad)" />
+                    <path d="M19 48V20h6l14 19V20h6v28h-6L25 29v19z" fill="url(#nxNGrad)" />
+                  </svg>
+                </div>
+                <div class="nx-brand-wordmark">
+                  <span class="nx-kicker">APOIE O NEXUS MEDIA</span>
+                  <span class="nx-wordmark-title">NEXUS MEDIA</span>
+                  <span class="nx-wordmark-sub">Sua mídia. Seu espaço.</span>
+                </div>
+              </div>
+
+              <div class="support-copy">
+                <h2 id="supportTitle">Sua mídia. Seu espaço. Seu apoio faz a diferença.</h2>
+                <p>O NEXUS MEDIA é um projeto independente desenvolvido com dedicação para oferecer uma experiência completa de reprodução e organização de músicas e mídias.</p>
+                <p>Sua contribuição voluntária ajuda a manter o projeto, financiar melhorias, corrigir problemas, desenvolver novos recursos e construir o futuro do NEXUS MEDIA.</p>
+                <p>O aplicativo continuará gratuito, e todas as funcionalidades permanecerão disponíveis para todos.</p>
+              </div>
+
+              <div class="support-manifesto" aria-label="Mensagens da comunidade">
+                <span>“Ajude a construir o futuro do NEXUS MEDIA.”</span>
+                <span>“Juntos por um projeto ainda maior!”</span>
+              </div>
+            </div>
+
+            <!-- Card exclusivo de contribuição direta via PIX -->
+            <aside class="pix-card reveal-target" aria-label="Contribuição direta via PIX">
+              <div class="pix-card-top">
+                <div class="pix-card-brand">
+                  <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B0714" stroke="#A855F7" stroke-opacity="0.58" stroke-width="2" />
+                    <path d="M22 15 L25 9 L32 13 L39 9 L42 15 Z" fill="#C084FC" />
+                    <path d="M19 48V20h6l14 19V20h6v28h-6L25 29v19z" fill="#F3E8FF" />
+                  </svg>
+                  <span>NEXUS MEDIA</span>
+                </div>
+                <span class="pix-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M17.66 14.33 13.41 18.58a2 2 0 0 1-2.82 0l-4.25-4.25a2 2 0 0 1 0-2.82l.82-.82a1.4 1.4 0 0 1 1.98 0l2.15 2.15a1 1 0 0 0 1.42 0l2.15-2.15a1.4 1.4 0 0 1 1.98 0l.82.82a2 2 0 0 1 0 2.82zm0-4.66-.82.82a1.4 1.4 0 0 1-1.98 0L12.71 8.34a1 1 0 0 0-1.42 0L9.14 10.49a1.4 1.4 0 0 1-1.98 0l-.82-.82a2 2 0 0 1 0-2.82l4.25-4.25a2 2 0 0 1 2.82 0l4.25 4.25a2 2 0 0 1 0 2.82z"/>
+                  </svg>
+                  PIX direto
+                </span>
+              </div>
+
+              <div class="pix-card-head">
+                <h3>Contribua via PIX</h3>
+                <p>Transferência direta pelo aplicativo do seu banco — sem intermediários, sem cadastro e com valor totalmente livre.</p>
+              </div>
+
+              <div class="pix-key-box">
+                <span class="pix-key-label" id="pixKeyTypeLabel">Chave PIX</span>
+                <span
+                  class="pix-key-value"
+                  id="pixKeyValue"
+                  tabindex="0"
+                  role="textbox"
+                  aria-readonly="true"
+                  aria-label="Chave PIX para cópia manual"
+                >61982376412</span>
+              </div>
+
+              <button type="button" class="pix-copy-btn" id="copyPixBtn" aria-describedby="pixFeedback">
+                <svg id="copyPixIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span id="copyPixLabel">Copiar chave PIX</span>
+              </button>
+
+              <p class="pix-feedback" id="pixFeedback" role="status" aria-live="polite"></p>
+
+              <ol class="pix-steps" aria-label="Como contribuir via PIX">
+                <li><span class="pix-step-num">01</span><span>Copie a chave PIX acima (ou selecione e copie manualmente).</span></li>
+                <li><span class="pix-step-num">02</span><span>Abra o aplicativo do seu banco e escolha transferir via PIX.</span></li>
+                <li><span class="pix-step-num">03</span><span>Cole a chave e informe o valor que desejar contribuir.</span></li>
+                <li><span class="pix-step-num">04</span><span>Confira os dados e finalize a transferência no seu banco.</span></li>
+              </ol>
+
+              <p class="pix-disclaimer">Contribuição 100% voluntária e com valor escolhido livremente. Não há confirmação automática na página nem coleta de dados pessoais ou bancários.</p>
+            </aside>
+          </div>
+
+          <!-- NEXUS COMMUNITY -->
+          <div class="community-header">
+            <div>
+              <span class="nx-kicker">NEXUS COMMUNITY</span>
+              <h3>Um projeto independente construído junto com quem usa</h3>
+            </div>
+            <p>Obrigado por ouvir, organizar sua mídia e acompanhar a evolução do NEXUS MEDIA. Mesmo sem contribuir financeiramente, compartilhar o projeto já faz enorme diferença.</p>
+          </div>
+
+          <div class="community-grid">
+            <article class="community-card">
+              <span class="nx-kicker">Desenvolvimento</span>
+              <h4>Evolução transparente</h4>
+              <p>Acompanhe cada nova versão publicada, confira notas de lançamento e envie sugestões ou relatos de erro diretamente pela página oficial do projeto no GitHub.</p>
+              <div class="community-actions">
+                <a href="https://github.com/sukuna-101/realess/releases" target="_blank" rel="noopener noreferrer" class="btn-violet-outline">Ver lançamentos</a>
+              </div>
+            </article>
+
+            <article class="community-card">
+              <span class="nx-kicker">Futuras atualizações</span>
+              <h4>Sempre gratuito para todos</h4>
+              <p>O foco continua em desempenho offline, correções rápidas, melhorias no player e refinamento da experiência visual — sem assinaturas e sem recursos bloqueados.</p>
+              <div class="community-actions">
+                <a href="https://github.com/sukuna-101/realess/issues" target="_blank" rel="noopener noreferrer" class="btn-violet-outline">Sugerir melhoria</a>
+              </div>
+            </article>
+
+            <article class="community-card">
+              <span class="nx-kicker">Compartilhe</span>
+              <h4>Ajude o projeto a crescer</h4>
+              <p>Gostou do NEXUS MEDIA? Envie o site para quem ouve música offline, organiza vídeos ou procura um player pessoal limpo e sem anúncios.</p>
+              <div class="community-actions">
+                <button type="button" class="btn-violet-outline" id="shareProjectBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                  </svg>
+                  <span>Compartilhar projeto</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div id="communityGoalsSlot" class="community-goals-list" hidden></div>
+        </div>
+      </section>
+
+      <!-- 11. PERGUNTAS FREQUENTES (8 PERGUNTAS) -->
+      <section class="band band-divider" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <span class="section-kicker">Dúvidas comuns</span>
+              <h2>Perguntas frequentes</h2>
+              <p>Respostas diretas antes de baixar.</p>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1">
+                É grátis?
+                <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="accordion-panel" id="faq-1"><div class="accordion-inner">
+                <p class="faq-answer">Sim. O download e o uso do NEXUS MEDIA são gratuitos, sem anúncios e sem conta obrigatória.</p>
+              </div></div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
+                Funciona sem internet?
+                <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="accordion-panel" id="faq-2"><div class="accordion-inner">
+                <p class="faq-answer">Sim. Depois de instalado, o player de áudio e vídeo, equalizador, galeria, leitor de documentos, conversor, temas e backup em ZIP funcionam normalmente sem internet.</p>
+              </div></div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
+                Meus arquivos saem do aparelho?
+                <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="accordion-panel" id="faq-3"><div class="accordion-inner">
+                <p class="faq-answer">Não. O app é local-first: seus arquivos ficam armazenados no seu próprio aparelho. A transferência pela rede local envia apenas entre dispositivos na sua rede Wi-Fi quando você escolhe compartilhar.</p>
+              </div></div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
+                Quais formatos abre?
+                <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="accordion-panel" id="faq-4"><div class="accordion-inner">
+                <p class="faq-answer">Reproduz e gerencia áudio (MP3, FLAC, WAV, AAC, M4A, OGG, OPUS), vídeo (MP4, WebM, MKV, MOV), imagens (PNG, JPG, WebP, GIF), documentos e legendas (PDF, TXT, MD, SRT, VTT, CSV) e arquivos de backup em ZIP.</p>
+              </div></div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5">
+                Por que aparece um aviso ao instalar?
+                <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="accordion-panel" id="faq-5"><div class="accordion-inner">
+                <p class="faq-answer">Android e Windows mostram avisos padrão para aplicativos baixados fora da Play Store ou Microsoft Store. Não é necessário desativar antivírus nem proteções do sistema — antes de abrir, você pode validar a integridade do instalador na opção “Verificar arquivo” em Downloads.</p>
+              </div></div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-6">
+                Como atualizo?
+                <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="accordion-panel" id="faq-6"><div class="accordion-inner">
+                <p class="faq-answer">Sempre que sair uma nova versão, baixe o novo instalador aqui na página ou direto em <span class="mono">github.com/sukuna-101/realess/releases</span> e instale por cima da versão anterior. Por precaução, vale fazer um backup em ZIP antes de atualizar.</p>
+              </div></div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-7">
+                Como faço backup?
+                <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="accordion-panel" id="faq-7"><div class="accordion-inner">
+                <p class="faq-answer">Dentro do próprio NEXUS MEDIA você pode exportar um backup em ZIP com sua biblioteca, playlists e configurações, e restaurar esse arquivo quando trocar de aparelho ou reinstalar o app.</p>
+              </div></div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-8">
+                Onde relato um problema?
+                <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="accordion-panel" id="faq-8"><div class="accordion-inner">
+                <p class="faq-answer">Se encontrar algum erro ou tiver uma sugestão, abra uma issue na página do projeto no GitHub em <a href="https://github.com/sukuna-101/realess/issues" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px;">github.com/sukuna-101/realess/issues</a> informando seu sistema operacional e a versão instalada.</p>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. CHAMADA FINAL -->
+      <section class="closing band-divider">
+        <div class="container closing-inner">
+          <h2>Pronto para organizar sua mídia no seu ritmo?</h2>
+          <p>Baixe agora ou teste direto no navegador — sem conta obrigatória e sem anúncios.</p>
+          <div class="closing-actions">
+            <a href="#downloads" class="btn btn-primary btn-lg" id="closingPrimaryBtn">
+              <span id="closingPrimaryLabel">Baixar NEXUS MEDIA</span>
+            </a>
+            <a href="https://nexusmedia.surge.sh/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
+              Testar no navegador
+            </a>
+          </div>
+          <p class="closing-meta">NEXUS MEDIA · <span data-release-version>v2.0.0</span> · Offline · Sem anúncios</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container footer-inner">
+        <div>
+          <a href="#top" class="brand">NEXUS <em>MEDIA</em></a>
+          <span class="footer-tagline">Your Media. Your Space. Your Experience.</span>
+        </div>
+
+        <nav class="footer-links" aria-label="Links do rodapé">
+          <a href="#galeria">Por dentro</a>
+          <a href="#equalizador">Equalizador</a>
+          <a href="#temas">Temas</a>
+          <a href="#downloads">Downloads</a>
+          <a href="#comunidade">Comunidade</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/sukuna-101/realess/releases" target="_blank" rel="noopener noreferrer">Lançamentos</a>
+        </nav>
+
+        <span class="mono" style="font-size:0.76rem;color:var(--text-muted);" data-release-version>v2.0.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- BARRA FIXA INFERIOR NO CELULAR (aparece após o topo sair da tela) -->
+  <div class="mobile-sticky-cta" id="mobileStickyCta" aria-label="Atalho de download">
+    <div class="mobile-sticky-info">
+      <strong id="stickyTitle">NEXUS MEDIA</strong>
+      <span id="stickyMeta">v2.0.0 · Gratuito</span>
+    </div>
+    <a href="#downloads" class="btn btn-primary btn-sm" id="stickyBtn">Baixar</a>
+  </div>
+
+  <!-- LIGHTBOX DA GALERIA -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-box">
+      <div class="lightbox-head">
+        <h3 id="lightboxTitle">Tela</h3>
+        <button type="button" class="icon-btn" id="lightboxClose" aria-label="Fechar ampliação">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-stage" id="lightboxStage"></div>
+      <div class="lightbox-foot">
+        <span id="lightboxDesc"></span>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="icon-btn" id="lightboxPrev" aria-label="Tela anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="lightboxNext" aria-label="Próxima tela">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const RELEASE_CONFIG = {
+      version: 'v2.0.0',
+      webAppUrl: 'https://nexusmedia.surge.sh/',
+      downloads: {
+        android: {
+          label: 'Android APK',
+          file: 'NEXUS-MEDIA-v2.0.0-android-universal.apk',
+          url: 'https://github.com/sukuna-101/realess/releases/download/v2.0.0/NEXUS-MEDIA-v2.0.0-android-universal.apk',
+          size: '10,04 MB · Android 8.0+',
+          sha256: '577a313bc21a138fc05f277bace9dea84d35fbb8e3a7c978855e8f198149a37a',
+          external: true,
+        },
+        windows: {
+          label: 'Windows EXE (Instalador)',
+          file: 'NEXUS-MEDIA-Setup-2.0.0-x64.exe',
+          url: 'https://github.com/sukuna-101/realess/releases/download/v2.0.0/NEXUS-MEDIA-Setup-2.0.0-x64.exe',
+          size: '87,29 MB · Win 10/11 64-bit',
+          sha256: 'e381d0962dfe4172a12c0849d3528eae863fe4e128a6251d8beac28988e0419e',
+          external: true,
+        },
+        windowsPortable: {
+          label: 'Windows EXE (Portátil)',
+          file: 'NEXUS-MEDIA-Portable-2.0.0-x64.exe',
+          url: 'https://github.com/sukuna-101/realess/releases/download/v2.0.0/NEXUS-MEDIA-Portable-2.0.0-x64.exe',
+          size: '87,07 MB · Win 10/11 64-bit',
+          sha256: '002f47d9ff4772762e8dc8e3844c149534e487e2f7e0e779c1a14da7c7accbdf',
+          external: true,
+        },
+        deb: {
+          label: 'Linux .deb',
+          file: 'NEXUS-MEDIA-2.0.0-amd64.deb',
+          url: 'https://github.com/sukuna-101/realess/releases/download/v2.0.0/NEXUS-MEDIA-2.0.0-amd64.deb',
+          size: '79,59 MB · Debian / Ubuntu',
+          sha256: 'ccf7135f46a6b9274be75d5c7d26a3b6540d32941bcc538a99f0fe0b11dfbf04',
+          external: true,
+        },
+        appimage: {
+          label: 'Linux AppImage',
+          file: 'NEXUS-MEDIA-2.0.0-x86_64.AppImage',
+          url: 'https://github.com/sukuna-101/realess/releases/download/v2.0.0/NEXUS-MEDIA-2.0.0-x86_64.AppImage',
+          size: '113,08 MB · x86_64 portátil',
+          sha256: '9bca22a126a18157cc5f83a4bb219f66c1f6f1418ab2d6a221892e177348b581',
+          external: true,
+        },
+        ios: {
+          label: 'iOS IPA (unsigned)',
+          file: 'NEXUS-MEDIA-v2.0.0-ios-unsigned.ipa',
+          url: 'https://github.com/sukuna-101/realess/releases/download/v2.0.0/NEXUS-MEDIA-v2.0.0-ios-unsigned.ipa',
+          size: '6,23 MB · iPhone & iPad',
+          sha256: '217a9aec5d5e6d313d36c2cb6f5296ab7ae1a86f4403426ec15fd83ab93b0f87',
+          external: true,
+        },
+      },
+    };
+
+    /* Configuracao centralizada de apoio via PIX (altere aqui para futuras mudancas) */
+    const SUPPORT_CONFIG = {
+      pixKey: '61982376412',
+      pixKeyLabel: 'Chave PIX',
+      copySuccessMessage: 'Chave PIX copiada com sucesso!',
+      copyErrorMessage: 'Não foi possível copiar automaticamente. Selecione a chave acima e copie manualmente.',
+      shareUrl: 'https://nexus-media.johan-liebert-tech.workers.dev/',
+      shareTitle: 'NEXUS MEDIA — Sua mídia. Seu espaço. Sua experiência.',
+      shareText: 'Conheça o NEXUS MEDIA: player de áudio e vídeo gratuito, offline, sem anúncios e com equalizador de 10 bandas.',
+      /* Metas opcionais (identificadas apenas como metas, nunca como resultados reais) */
+      goals: [],
+    };
+
+    (function () {
+      const root = document.documentElement;
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+      }
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast(msg || 'Copiado');
+        } catch {
+          showToast('Não foi possível copiar automaticamente.');
+        }
+      }
+
+      /* 1. Sincronizar links, versão e tabela SHA-256 */
+      document.querySelectorAll('[data-release-version]').forEach(el => {
+        el.textContent = RELEASE_CONFIG.version;
+      });
+
+      const linkMap = {
+        'dl-android': RELEASE_CONFIG.downloads.android,
+        'dl-windows': RELEASE_CONFIG.downloads.windows,
+        'dl-windows-portable': RELEASE_CONFIG.downloads.windowsPortable,
+        'dl-deb': RELEASE_CONFIG.downloads.deb,
+        'dl-appimage': RELEASE_CONFIG.downloads.appimage,
+        'dl-ios': RELEASE_CONFIG.downloads.ios,
+      };
+      Object.entries(linkMap).forEach(([id, cfg]) => {
+        const el = document.getElementById(id);
+        if (el && cfg) el.href = cfg.url;
+      });
+
+      const hashBody = document.getElementById('hashTableBody');
+      Object.values(RELEASE_CONFIG.downloads).forEach(item => {
+        const tr = document.createElement('tr');
+        const tdFile = document.createElement('td');
+        tdFile.className = 'mono';
+        tdFile.style.color = 'var(--text-primary)';
+        tdFile.textContent = item.file;
+
+        const tdPlat = document.createElement('td');
+        tdPlat.textContent = item.label;
+
+        const tdHash = document.createElement('td');
+        tdHash.className = 'mono';
+        tdHash.style.fontSize = '0.74rem';
+        tdHash.textContent = item.sha256;
+
+        const tdAct = document.createElement('td');
+        tdAct.style.textAlign = 'right';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-btn';
+        btn.textContent = 'Copiar';
+        btn.addEventListener('click', () => copyText(item.sha256, `Código de ${item.file} copiado`));
+        tdAct.appendChild(btn);
+
+        tr.append(tdFile, tdPlat, tdHash, tdAct);
+        hashBody.appendChild(tr);
+      });
+
+      /* 2. Detecção de sistema operacional */
+      const ua = navigator.userAgent.toLowerCase();
+      let os = 'web';
+      if (/android/.test(ua)) os = 'android';
+      else if (/iphone|ipad|ipod/.test(ua)) os = 'ios';
+      else if (/win/.test(ua)) os = 'windows';
+      else if (/linux/.test(ua)) os = 'linux';
+
+      const CTA_BY_OS = {
+        windows: {
+          label: 'Baixar para Windows',
+          meta: `${RELEASE_CONFIG.version} · 87,29 MB · Instalador EXE`,
+          href: RELEASE_CONFIG.downloads.windows.url,
+          external: true,
+        },
+        android: {
+          label: 'Baixar para Android',
+          meta: `${RELEASE_CONFIG.version} · 10,04 MB · APK universal`,
+          href: RELEASE_CONFIG.downloads.android.url,
+          external: true,
+        },
+        linux: {
+          label: 'Baixar para Linux',
+          meta: `${RELEASE_CONFIG.version} · 79,59 MB (.deb) · 113,08 MB (AppImage)`,
+          href: '#downloads',
+          external: false,
+        },
+        ios: {
+          label: 'Abrir no iPhone / iPad',
+          meta: 'App web recomendado · IPA não assinado (6,23 MB)',
+          href: RELEASE_CONFIG.webAppUrl,
+          external: true,
+        },
+        web: {
+          label: 'Baixar NEXUS MEDIA',
+          meta: `${RELEASE_CONFIG.version} · Windows, Android, Linux e iOS`,
+          href: '#downloads',
+          external: false,
+        },
+      };
+
+      const ctaInfo = CTA_BY_OS[os];
+      const heroBtn = document.getElementById('heroPrimaryBtn');
+      const heroLabel = document.getElementById('heroPrimaryLabel');
+      const heroMeta = document.getElementById('heroPrimaryMeta');
+      const closingBtn = document.getElementById('closingPrimaryBtn');
+      const closingLabel = document.getElementById('closingPrimaryLabel');
+      const stickyTitle = document.getElementById('stickyTitle');
+      const stickyMeta = document.getElementById('stickyMeta');
+      const stickyBtn = document.getElementById('stickyBtn');
+
+      heroLabel.textContent = ctaInfo.label;
+      heroMeta.textContent = ctaInfo.meta;
+      closingLabel.textContent = ctaInfo.label;
+      stickyTitle.textContent = ctaInfo.label;
+      stickyMeta.textContent = ctaInfo.meta;
+
+      [heroBtn, closingBtn, stickyBtn].forEach(b => {
+        b.href = ctaInfo.href;
+        if (ctaInfo.external) {
+          b.target = '_blank';
+          b.rel = 'noopener noreferrer';
+        }
+      });
+
+      document.querySelectorAll('.dl-card').forEach(card => {
+        if (card.dataset.platform === os) {
+          card.classList.add('recommended');
+          const badge = card.querySelector('[data-rec-badge]');
+          if (badge) badge.textContent = 'Para este aparelho';
+        }
+      });
+
+      /* 3. Barra fixa inferior no celular (após topo sair da tela) */
+      const heroSection = document.getElementById('top');
+      const stickyBar = document.getElementById('mobileStickyCta');
+      if ('IntersectionObserver' in window && heroSection && stickyBar) {
+        const io = new IntersectionObserver((entries) => {
+          const entry = entries[0];
+          stickyBar.classList.toggle('visible', !entry.isIntersecting);
+        }, { threshold: 0.08 });
+        io.observe(heroSection);
+      }
+
+      /* 4. Controle do vídeo de fundo + escurecimento suave ao rolar */
+      const bgVideo = document.getElementById('bgVideo');
+      const videoBtn = document.getElementById('videoToggleBtn');
+      const videoLabel = document.getElementById('videoToggleLabel');
+      const videoIcon = document.getElementById('videoToggleIcon');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function setPausedUI(paused) {
+        videoBtn.setAttribute('aria-pressed', String(paused));
+        videoLabel.textContent = paused ? 'Animar fundo' : 'Pausar fundo';
+        videoIcon.innerHTML = paused
+          ? '<polygon points="8 5 19 12 8 19 8 5"/>'
+          : '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+      }
+
+      if (reduceMotion) {
+        bgVideo.pause();
+        setPausedUI(true);
+      } else {
+        const p = bgVideo.play();
+        if (p && p.catch) p.catch(() => setPausedUI(true));
+      }
+
+      videoBtn.addEventListener('click', () => {
+        if (bgVideo.paused) {
+          bgVideo.play().then(() => setPausedUI(false)).catch(() => showToast('Reprodução bloqueada pelo navegador.'));
+        } else {
+          bgVideo.pause();
+          setPausedUI(true);
+        }
+      });
+
+      const atmBtns = document.querySelectorAll('[data-atm]');
+      function applyAtm(mode) {
+        root.setAttribute('data-atmosphere', mode);
+        atmBtns.forEach(b => {
+          const active = b.dataset.atm === mode;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        try { localStorage.setItem('nm_atm', mode); } catch {}
+      }
+      try {
+        const saved = localStorage.getItem('nm_atm');
+        if (saved && ['cinema', 'balanced', 'focus'].includes(saved)) applyAtm(saved);
+      } catch {}
+      atmBtns.forEach(b => b.addEventListener('click', () => applyAtm(b.dataset.atm)));
+
+      const topbar = document.querySelector('.topbar');
+      let ticking = false;
+      function updateScrollUI() {
+        const y = window.scrollY;
+        const ratio = Math.min(1, Math.max(0, y / Math.max(window.innerHeight * 0.85, 480)));
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, y / maxScroll));
+        root.style.setProperty('--scroll-dim', ratio.toFixed(3));
+        root.style.setProperty('--scroll-progress', progress.toFixed(4));
+        if (topbar) topbar.classList.toggle('scrolled', y > 24);
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(updateScrollUI);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateScrollUI();
+
+      /* 4b. Scrollspy da navegação superior */
+      const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+      const spySections = navLinks
+        .map(a => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+      if ('IntersectionObserver' in window && spySections.length) {
+        const spyIO = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = '#' + entry.target.id;
+              navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+            }
+          });
+        }, { rootMargin: '-42% 0px -50% 0px' });
+        spySections.forEach(sec => spyIO.observe(sec));
+      }
+
+      /* 4c. Revelação suave ao rolar (um disparo, nunca esconde sem JS/reduced-motion) */
+      const revealTargets = document.querySelectorAll('.reveal-target, .section-head, .dl-grid');
+      if (!reduceMotion && 'IntersectionObserver' in window && revealTargets.length) {
+        revealTargets.forEach(el => el.classList.add('reveal-ready'));
+        const revIO = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              revIO.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+        revealTargets.forEach(el => revIO.observe(el));
+      }
+
+      /* 4d. Spotlight sutil seguindo o cursor em cartões de vidro */
+      if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.spotlight-surface').forEach(card => {
+          let rafId = null;
+          card.addEventListener('pointermove', (e) => {
+            if (rafId) return;
+            rafId = requestAnimationFrame(() => {
+              const rect = card.getBoundingClientRect();
+              card.style.setProperty('--mx', (e.clientX - rect.left).toFixed(1) + 'px');
+              card.style.setProperty('--my', (e.clientY - rect.top).toFixed(1) + 'px');
+              rafId = null;
+            });
+          });
+        });
+      }
+
+      /* 5. Galeria "Veja por dentro" (setas + lightbox com swipe e teclado) */
+      const track = document.getElementById('galleryTrack');
+      document.getElementById('galPrev').addEventListener('click', () => track.scrollBy({ left: -360, behavior: 'smooth' }));
+      document.getElementById('galNext').addEventListener('click', () => track.scrollBy({ left: 360, behavior: 'smooth' }));
+
+      const SHOT_KEYS = ['biblioteca', 'player', 'eq', 'temas', 'galeria'];
+      const SHOT_DATA = {
+        biblioteca: {
+          title: 'Biblioteca inteligente',
+          desc: 'Filtros automáticos para recentes, mais reproduzidas, sem capa, álbuns incompletos e duplicados prováveis.',
+        },
+        player: {
+          title: 'Player & letras sincronizadas',
+          desc: 'Áudio e vídeo no mesmo ambiente, com letras sincronizadas e leitura confortável no escuro ou no claro.',
+        },
+        eq: {
+          title: 'Equalizador de 10 bandas',
+          desc: 'Controle preciso de 31 Hz a 16 kHz para ajustar o som ao seu fone ou caixa de som.',
+        },
+        temas: {
+          title: 'Temas',
+          desc: 'Troque o visual inteiro com Dark Romance, Johan Liebert, BLUE — OCEANO e outros temas prontos.',
+        },
+        galeria: {
+          title: 'Galeria, vídeos e documentos',
+          desc: 'Suas fotos, vídeos e documentos reunidos no mesmo aplicativo, sem depender da nuvem.',
+        },
+      };
+
+      const lightbox = document.getElementById('lightbox');
+      const lbTitle = document.getElementById('lightboxTitle');
+      const lbStage = document.getElementById('lightboxStage');
+      const lbDesc = document.getElementById('lightboxDesc');
+      let currentShotIdx = 0;
+
+      function openLightbox(key) {
+        currentShotIdx = Math.max(0, SHOT_KEYS.indexOf(key));
+        renderLightbox();
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function renderLightbox() {
+        const key = SHOT_KEYS[currentShotIdx];
+        const card = document.querySelector(`.shot-card[data-shot="${key}"] .shot-frame`);
+        lbTitle.textContent = SHOT_DATA[key].title;
+        lbDesc.textContent = SHOT_DATA[key].desc;
+        lbStage.innerHTML = card ? card.innerHTML : '';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function stepLightbox(dir) {
+        currentShotIdx = (currentShotIdx + dir + SHOT_KEYS.length) % SHOT_KEYS.length;
+        renderLightbox();
+      }
+
+      document.querySelectorAll('.shot-card').forEach(card => {
+        card.addEventListener('click', () => openLightbox(card.dataset.shot));
+      });
+      document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxPrev').addEventListener('click', () => stepLightbox(-1));
+      document.getElementById('lightboxNext').addEventListener('click', () => stepLightbox(1));
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+      let touchX = 0;
+      lightbox.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+      lightbox.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - touchX;
+        if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      /* 6. Seletor de temas ao vivo (atualiza cores, vídeo e capas) */
+      const THEME_META = {
+        'dark-romance': {
+          name: 'Dark Romance',
+          quote: '“A música também é uma forma de liberdade.”',
+          themeColor: '#0A090B',
+          art: {
+            primary: './assets/art-crimson-velvet.webp',
+            secondary: './assets/art-obsidian-waves.webp',
+            tertiary: './assets/art-ivory-marble.webp',
+          },
+        },
+        'johan-liebert': {
+          name: 'Johan Liebert',
+          quote: '“O verdadeiro poder está na quietude.”',
+          themeColor: '#15120D',
+          art: {
+            primary: './assets/art-ivory-marble.webp',
+            secondary: './assets/art-obsidian-waves.webp',
+            tertiary: './assets/art-crimson-velvet.webp',
+          },
+        },
+        'blue-oceano': {
+          name: 'BLUE — OCEANO',
+          quote: '“Your Media. Your Space. Your Experience.”',
+          themeColor: '#060917',
+          art: {
+            primary: './assets/art-cobalt-glass.webp',
+            secondary: './assets/art-obsidian-waves.webp',
+            tertiary: './assets/art-crimson-velvet.webp',
+          },
+        },
+      };
+      const themeCards = document.querySelectorAll('[data-theme-pick]');
+      const previewName = document.getElementById('themePreviewName');
+      const previewQuote = document.getElementById('themePreviewQuote');
+      const previewHeroImg = document.getElementById('themePreviewHeroImg');
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+
+      let onThemeRedraw = null;
+
+      function applyTheme(t) {
+        root.setAttribute('data-theme', t);
+        themeCards.forEach(c => {
+          const active = c.dataset.themePick === t;
+          c.classList.toggle('active', active);
+          c.setAttribute('aria-pressed', String(active));
+          const st = c.querySelector('[data-theme-state]');
+          if (st) st.textContent = active ? 'Ativo' : 'Aplicar';
+        });
+        const meta = THEME_META[t];
+        if (meta) {
+          previewName.textContent = meta.name;
+          previewQuote.textContent = meta.quote;
+          if (previewHeroImg) previewHeroImg.src = meta.art.primary;
+          if (metaThemeColor) metaThemeColor.setAttribute('content', meta.themeColor);
+          document.querySelectorAll('[data-theme-art]').forEach(img => {
+            const role = img.getAttribute('data-theme-art');
+            if (meta.art[role]) img.src = meta.art[role];
+          });
+        }
+        if (typeof onThemeRedraw === 'function') onThemeRedraw();
+        try { localStorage.setItem('nm_theme', t); } catch {}
+      }
+      try {
+        const saved = localStorage.getItem('nm_theme');
+        if (saved && THEME_META[saved]) applyTheme(saved);
+      } catch {}
+      themeCards.forEach(c => c.addEventListener('click', () => applyTheme(c.dataset.themePick)));
+
+      /* 7. Equalizador interativo com áudio de teste Web Audio */
+      const FREQS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
+      const LABELS = ['31', '62', '125', '250', '500', '1k', '2k', '4k', '8k', '16k'];
+      const PRESETS = {
+        flat:     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        bass:     [8, 7, 5, 2, -1, -2, 0, 2, 4, 5],
+        vocal:    [-2, -2, 0, 2, 4, 5, 4, 2, 0, -1],
+        cinema:   [6, 5, 3, 1, -1, 0, 2, 4, 5, 4],
+        midnight: [3, 2, 0, -1, -1, 0, -1, -2, -3, -4],
+      };
+
+      let eqValues = [...PRESETS.flat];
+      const eqSliders = document.getElementById('eqSliders');
+      const eqLine = document.getElementById('eqLinePath');
+      const eqArea = document.getElementById('eqAreaPath');
+      const presetBtns = document.querySelectorAll('.preset-btn');
+      const rangeEls = [];
+      const dbEls = [];
+      let audioCtx = null, audioFilters = [], audioGain = null, audioOscs = [], audioPlaying = false;
+
+      function updateCurve() {
+        const pts = eqValues.map((val, i) => [(i / (eqValues.length - 1)) * 1000, 50 - (val / 12) * 38]);
+        let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const cx = ((pts[i][0] + pts[i + 1][0]) / 2).toFixed(1);
+          d += ` C ${cx} ${pts[i][1].toFixed(1)}, ${cx} ${pts[i + 1][1].toFixed(1)}, ${pts[i + 1][0].toFixed(1)} ${pts[i + 1][1].toFixed(1)}`;
+        }
+        eqLine.setAttribute('d', d);
+        eqArea.setAttribute('d', `${d} L 1000 100 L 0 100 Z`);
+        if (audioFilters.length === eqValues.length && audioCtx) {
+          eqValues.forEach((v, i) => audioFilters[i].gain.setTargetAtTime(v, audioCtx.currentTime, 0.04));
+        }
+      }
+
+      FREQS.forEach((hz, i) => {
+        const col = document.createElement('div');
+        col.className = 'eq-col';
+        const db = document.createElement('span');
+        db.className = 'eq-db';
+        db.textContent = '0';
+        const wrap = document.createElement('div');
+        wrap.className = 'eq-range-wrap';
+        const input = document.createElement('input');
+        input.type = 'range';
+        input.className = 'eq-range';
+        input.min = '-12';
+        input.max = '12';
+        input.step = '1';
+        input.value = '0';
+        input.setAttribute('aria-label', `Frequência ${LABELS[i]} Hz`);
+        input.addEventListener('input', () => {
+          const v = Number(input.value);
+          eqValues[i] = v;
+          db.textContent = v > 0 ? `+${v}` : String(v);
+          presetBtns.forEach(b => b.classList.remove('active'));
+          updateCurve();
+        });
+        wrap.appendChild(input);
+        const label = document.createElement('span');
+        label.className = 'eq-hz';
+        label.textContent = LABELS[i];
+        col.append(db, wrap, label);
+        eqSliders.appendChild(col);
+        rangeEls.push(input);
+        dbEls.push(db);
+      });
+
+      presetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          presetBtns.forEach(b => b.classList.toggle('active', b === btn));
+          eqValues = [...p];
+          eqValues.forEach((v, i) => {
+            rangeEls[i].value = String(v);
+            dbEls[i].textContent = v > 0 ? `+${v}` : String(v);
+          });
+          updateCurve();
+        });
+      });
+      updateCurve();
+
+      const audioBtn = document.getElementById('audioTestBtn');
+      const audioLabel = document.getElementById('audioTestLabel');
+      const audioIcon = document.getElementById('audioTestIcon');
+      const liveCanvas = document.getElementById('eqLiveCanvas');
+      const liveCtx2d = liveCanvas ? liveCanvas.getContext('2d') : null;
+      let analyser = null, freqData = null, vizRaf = null;
+
+      function sizeLiveCanvas() {
+        if (!liveCanvas) return;
+        const rect = liveCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        liveCanvas.width = Math.max(1, Math.round(rect.width * dpr));
+        liveCanvas.height = Math.max(1, Math.round(rect.height * dpr));
+      }
+
+      function drawSpectrumFrame() {
+        if (!liveCtx2d || !liveCanvas) return;
+        const w = liveCanvas.width;
+        const h = liveCanvas.height;
+        liveCtx2d.clearRect(0, 0, w, h);
+
+        const bars = 42;
+        const accent = getComputedStyle(root).getPropertyValue('--accent').trim() || '#FF2E4C';
+        const gap = Math.max(2, Math.round(w * 0.008));
+        const bw = (w - gap * (bars - 1)) / bars;
+
+        if (audioPlaying && analyser && freqData) {
+          analyser.getByteFrequencyData(freqData);
+        }
+
+        for (let i = 0; i < bars; i++) {
+          let level = 0.04;
+          if (audioPlaying && freqData) {
+            const bin = Math.min(freqData.length - 1, Math.floor((i / bars) * freqData.length * 0.52));
+            level = Math.max(0.05, freqData[bin] / 255);
+          }
+          const bh = Math.max(2, level * h * 0.88);
+          const x = i * (bw + gap);
+          const y = h - bh;
+          const grad = liveCtx2d.createLinearGradient(0, y, 0, h);
+          grad.addColorStop(0, accent);
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          liveCtx2d.globalAlpha = audioPlaying ? 0.42 : 0.16;
+          liveCtx2d.fillStyle = grad;
+          liveCtx2d.fillRect(x, y, bw, bh);
+        }
+        liveCtx2d.globalAlpha = 1;
+
+        if (audioPlaying) {
+          vizRaf = requestAnimationFrame(drawSpectrumFrame);
+        } else {
+          vizRaf = null;
+        }
+      }
+
+      if (liveCanvas) {
+        sizeLiveCanvas();
+        drawSpectrumFrame();
+        onThemeRedraw = () => { if (!audioPlaying) drawSpectrumFrame(); };
+        window.addEventListener('resize', () => { sizeLiveCanvas(); if (!audioPlaying) drawSpectrumFrame(); }, { passive: true });
+      }
+
+      function stopAudio() {
+        audioPlaying = false;
+        audioBtn.setAttribute('aria-pressed', 'false');
+        audioLabel.textContent = 'Ouvir a diferença';
+        audioIcon.innerHTML = '<polygon points="8 5 19 12 8 19 8 5"/>';
+        if (vizRaf) { cancelAnimationFrame(vizRaf); vizRaf = null; }
+        if (audioGain && audioCtx) audioGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+        setTimeout(() => {
+          audioOscs.forEach(o => { try { o.stop(); } catch {} });
+          audioOscs = [];
+          drawSpectrumFrame();
+        }, 240);
+      }
+
+      audioBtn.addEventListener('click', () => {
+        if (audioPlaying) return stopAudio();
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) {
+            audioCtx = new AC();
+            audioGain = audioCtx.createGain();
+            audioGain.gain.value = 0.0001;
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 256;
+            analyser.smoothingTimeConstant = 0.84;
+            freqData = new Uint8Array(analyser.frequencyBinCount);
+            audioFilters = FREQS.map((f, idx) => {
+              const b = audioCtx.createBiquadFilter();
+              b.type = idx === 0 ? 'lowshelf' : idx === FREQS.length - 1 ? 'highshelf' : 'peaking';
+              b.frequency.value = f;
+              b.Q.value = 1.2;
+              b.gain.value = eqValues[idx];
+              return b;
+            });
+            for (let i = 0; i < audioFilters.length - 1; i++) audioFilters[i].connect(audioFilters[i + 1]);
+            audioFilters[audioFilters.length - 1].connect(audioGain);
+            audioGain.connect(analyser);
+            analyser.connect(audioCtx.destination);
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const chord = [130.81, 155.56, 196.0, 293.66, 392.0];
+          audioOscs = chord.map((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            osc.type = idx % 2 === 0 ? 'sawtooth' : 'triangle';
+            osc.frequency.value = f;
+            const g = audioCtx.createGain();
+            g.gain.value = 0.08 / chord.length;
+            osc.connect(g);
+            g.connect(audioFilters[0]);
+            osc.start();
+            return osc;
+          });
+          audioGain.gain.setTargetAtTime(0.45, audioCtx.currentTime, 0.14);
+          audioPlaying = true;
+          audioBtn.setAttribute('aria-pressed', 'true');
+          audioLabel.textContent = 'Parar som';
+          audioIcon.innerHTML = '<rect x="6" y="6" width="12" height="12" rx="1"/>';
+          sizeLiveCanvas();
+          if (!vizRaf) vizRaf = requestAnimationFrame(drawSpectrumFrame);
+        } catch {
+          showToast('Seu navegador não permitiu reproduzir o áudio.');
+        }
+      });
+
+      /* 8. Guia de instalação */
+      const GUIDES = {
+        windows: {
+          steps: [
+            ['01', 'Baixe a versão desejada', 'Escolha o Instalador EXE ou a versão Portátil na seção de Downloads.'],
+            ['02', 'Confirme a execução', 'Se o Windows SmartScreen avisar sobre app fora da loja, clique em “Mais informações” e depois em “Executar assim mesmo”.'],
+            ['03', 'Adicione suas pastas', 'Abra o app e aponte suas pastas de músicas, vídeos, fotos ou documentos.'],
+          ],
+          cmd: null,
+        },
+        android: {
+          steps: [
+            ['01', 'Baixe o APK', 'Toque em “Baixar APK” para salvar o arquivo universal no celular.'],
+            ['02', 'Permita a instalação', 'Abra o arquivo e autorize seu navegador a instalar apps fora da Play Store apenas para esta instalação.'],
+            ['03', 'Ouça offline', 'Abra o NEXUS MEDIA e selecione as pastas do seu aparelho.'],
+          ],
+          cmd: null,
+        },
+        linux: {
+          steps: [
+            ['01', 'Escolha o formato', 'Prefira .deb em Debian, Ubuntu, Mint e Pop!_OS; use AppImage nas demais distros.'],
+            ['02', 'Libere o AppImage', 'Se escolheu o AppImage, torne o arquivo executável com o comando abaixo.'],
+            ['03', 'Abra sua biblioteca', 'Inicie o app e selecione suas pastas locais de mídia.'],
+          ],
+          cmd: 'chmod +x NEXUS-MEDIA-2.0.0-x86_64.AppImage && ./NEXUS-MEDIA-2.0.0-x86_64.AppImage',
+        },
+        ios: {
+          steps: [
+            ['01', 'Abra no Safari', 'Recomendado: acesse nexusmedia.surge.sh direto no Safari do iPhone ou iPad.'],
+            ['02', 'Adicione à Tela de Início', 'Toque em Compartilhar e depois em “Adicionar à Tela de Início” para abrir em tela cheia.'],
+            ['03', 'Sobre o arquivo IPA', 'O IPA disponível não é assinado pela Apple e exige uma ferramenta externa para assinar antes de instalar.'],
+          ],
+          cmd: null,
+        },
+        web: {
+          steps: [
+            ['01', 'Abra no navegador', 'Acesse nexusmedia.surge.sh pelo Chrome, Edge, Brave ou Safari.'],
+            ['02', 'Instale se quiser', 'Use o ícone de instalação da barra de endereços para abrir em janela própria.'],
+            ['03', 'Use offline', 'Seus arquivos continuam no seu dispositivo e sem conta obrigatória.'],
+          ],
+          cmd: null,
+        },
+      };
+
+      const guideTabs = document.querySelectorAll('.guide-tab');
+      const guideBody = document.getElementById('guideBody');
+      const guideCmd = document.getElementById('guideCmd');
+      const guideCmdText = document.getElementById('guideCmdText');
+
+      function renderGuide(key) {
+        const g = GUIDES[key] || GUIDES.windows;
+        guideTabs.forEach(t => {
+          const active = t.dataset.guide === key;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        guideBody.innerHTML = '';
+        g.steps.forEach(([num, title, desc]) => {
+          const div = document.createElement('div');
+          div.className = 'guide-step';
+          const s = document.createElement('span'); s.className = 'num'; s.textContent = num;
+          const h = document.createElement('h3'); h.textContent = title;
+          const p = document.createElement('p'); p.textContent = desc;
+          div.append(s, h, p);
+          guideBody.appendChild(div);
+        });
+        if (g.cmd) {
+          guideCmd.hidden = false;
+          guideCmdText.textContent = g.cmd;
+        } else {
+          guideCmd.hidden = true;
+        }
+      }
+      guideTabs.forEach(t => t.addEventListener('click', () => renderGuide(t.dataset.guide)));
+      document.getElementById('copyGuideCmd').addEventListener('click', () => copyText(guideCmdText.textContent, 'Comando copiado'));
+      renderGuide(os in GUIDES ? os : 'windows');
+
+      /* 9. Acordeões (Verificar arquivo + FAQ) */
+      const toggleHashes = document.getElementById('toggleHashes');
+      const hashesPanel = document.getElementById('hashesPanel');
+      toggleHashes.addEventListener('click', () => {
+        const open = hashesPanel.classList.toggle('open');
+        toggleHashes.setAttribute('aria-expanded', String(open));
+        toggleHashes.textContent = open ? 'Ocultar códigos' : 'Mostrar códigos';
+      });
+
+      document.querySelectorAll('.faq-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+          const wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach(other => {
+            other.classList.remove('open');
+            other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+            const p = document.getElementById(other.querySelector('.faq-trigger').getAttribute('aria-controls'));
+            if (p) p.classList.remove('open');
+          });
+          if (!wasOpen) {
+            item.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+            if (panel) panel.classList.add('open');
+          }
+        });
+      });
+
+      /* 10. Menu mobile + atalhos de teclado */
+      const menuBtn = document.getElementById('menuBtn');
+      const drawerClose = document.getElementById('drawerClose');
+      const drawer = document.getElementById('mobileDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+
+      function setDrawer(open) {
+        drawer.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      menuBtn.addEventListener('click', () => setDrawer(true));
+      drawerClose.addEventListener('click', () => setDrawer(false));
+      backdrop.addEventListener('click', () => setDrawer(false));
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
+
+      /* 11. Sistema centralizado de apoio via PIX e compartilhamento da comunidade */
+      const pixKeyEl = document.getElementById('pixKeyValue');
+      const pixKeyTypeLabel = document.getElementById('pixKeyTypeLabel');
+      const copyPixBtn = document.getElementById('copyPixBtn');
+      const copyPixLabel = document.getElementById('copyPixLabel');
+      const copyPixIcon = document.getElementById('copyPixIcon');
+      const pixFeedback = document.getElementById('pixFeedback');
+      const shareProjectBtn = document.getElementById('shareProjectBtn');
+      const goalsSlot = document.getElementById('communityGoalsSlot');
+      let pixResetTimer = null;
+
+      if (pixKeyEl) {
+        pixKeyEl.textContent = SUPPORT_CONFIG.pixKey;
+        pixKeyEl.addEventListener('click', () => {
+          const sel = window.getSelection();
+          if (sel) {
+            const range = document.createRange();
+            range.selectNodeContents(pixKeyEl);
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        });
+      }
+      if (pixKeyTypeLabel) pixKeyTypeLabel.textContent = SUPPORT_CONFIG.pixKeyLabel;
+
+      async function writeToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        ta.remove();
+        if (!ok) throw new Error('copy-failed');
+        return true;
+      }
+
+      if (copyPixBtn) {
+        copyPixBtn.addEventListener('click', async () => {
+          clearTimeout(pixResetTimer);
+          pixFeedback.classList.remove('error');
+          try {
+            await writeToClipboard(SUPPORT_CONFIG.pixKey);
+            copyPixBtn.classList.add('copied');
+            copyPixLabel.textContent = 'Chave copiada!';
+            copyPixIcon.innerHTML = '<polyline points="20 6 9 17 4 12" />';
+            pixFeedback.textContent = SUPPORT_CONFIG.copySuccessMessage;
+            showToast(SUPPORT_CONFIG.copySuccessMessage);
+          } catch {
+            copyPixBtn.classList.remove('copied');
+            pixFeedback.classList.add('error');
+            pixFeedback.textContent = SUPPORT_CONFIG.copyErrorMessage;
+            showToast('Copie a chave PIX manualmente.');
+          }
+          pixResetTimer = setTimeout(() => {
+            copyPixBtn.classList.remove('copied');
+            copyPixLabel.textContent = 'Copiar chave PIX';
+            copyPixIcon.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />';
+          }, 3200);
+        });
+      }
+
+      if (shareProjectBtn) {
+        shareProjectBtn.addEventListener('click', async () => {
+          const shareData = {
+            title: SUPPORT_CONFIG.shareTitle,
+            text: SUPPORT_CONFIG.shareText,
+            url: SUPPORT_CONFIG.shareUrl,
+          };
+          try {
+            if (navigator.share) {
+              await navigator.share(shareData);
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+          copyText(SUPPORT_CONFIG.shareUrl, 'Link do NEXUS MEDIA copiado!');
+        });
+      }
+
+      /* Renderiza metas apenas quando configuradas explicitamente em SUPPORT_CONFIG.goals */
+      if (goalsSlot && Array.isArray(SUPPORT_CONFIG.goals) && SUPPORT_CONFIG.goals.length > 0) {
+        goalsSlot.hidden = false;
+        SUPPORT_CONFIG.goals.forEach(goal => {
+          const card = document.createElement('div');
+          card.className = 'community-card';
+          const tag = document.createElement('span');
+          tag.className = 'nx-kicker';
+          tag.textContent = 'Meta configurável (não representa valor arrecadado)';
+          const h = document.createElement('h4');
+          h.textContent = goal.title;
+          const p = document.createElement('p');
+          p.textContent = goal.description || '';
+          card.append(tag, h, p);
+          goalsSlot.appendChild(card);
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (lightbox.classList.contains('open')) closeLightbox();
+          else if (drawer.classList.contains('open')) setDrawer(false);
+        } else if (lightbox.classList.contains('open')) {
+          if (e.key === 'ArrowRight') stepLightbox(1);
+          if (e.key === 'ArrowLeft') stepLightbox(-1);
+        }
+      });
+    })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7210156438cf41529137be7c96c3268c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
